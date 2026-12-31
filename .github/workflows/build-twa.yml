@@ -25,18 +25,33 @@ jobs:
           java-version: "17"
 
       - name: Generate Keystore & Print Base64
+        env:
+          KEY_ALIAS: ${{ inputs.key_alias }}
+          STORE_PASS: ${{ inputs.store_password }}
+          KEY_PASS: ${{ inputs.key_password }}
         run: |
-          keytool -genkeypair -v \
+          set -e
+          LC_ALL=C keytool -genkeypair -v \
             -keystore release.keystore \
-            -alias "${{ inputs.key_alias }}" \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass "${{ inputs.store_password }}" \
-            -keypass "${{ inputs.key_password }}" \
+            -storetype PKCS12 \
+            -alias "$KEY_ALIAS" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass:env STORE_PASS \
+            -keypass:env KEY_PASS \
             -dname "CN=Peter Emad, OU=Qeta Express, O=Qeta Express, L=Cairo, C=EG"
 
           echo "=== SHA-256 ==="
-          keytool -list -v -keystore release.keystore -storepass "${{ inputs.store_password }}" | grep -i "SHA256:"
+          keytool -list -v -keystore release.keystore -storetype PKCS12 -storepass:env STORE_PASS | grep -i "SHA256:"
 
           echo "=== KEYSTORE_BASE64 (COPY THIS) ==="
           base64 -w 0 release.keystore
           echo ""
+
+      - name: Upload keystore backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qeta-express-keystore
+          path: release.keystore
+          retention-days: 7
