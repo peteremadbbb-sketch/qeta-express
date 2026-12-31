@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قطعة في الساعة" />
+  <meta name="description" content="قطعة في الساعة - أسرع شبكة لتوصيل قطع الغيار في القاهرة الكبرى وضواحيها من سوق كلوت بيك خلال 60 دقيقة" />
+  <title>قطعة في الساعة | Qet'a Express</title>
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #19243e;
+      --bg-input: #080d19;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    html, body {
+      background-color: #050811;
+      color: var(--text-main);
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--emerald);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+      z-index: 150;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+
+    .view-container {
+      padding: 16px;
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .view-container.has-topbar {
+      padding-top: 14px;
+    }
+
+    .view-container.has-bottom-nav {
+      padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Cards & Sub-boxes */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sub-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .chip.emerald {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .chip.amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .chip.cyan {
+      background: var(--cyan-soft);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+
+    .chip.red {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--emerald);
+    }
+
+    /* Quick Address Chips */
+    .address-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .addr-chip {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .addr-chip:active {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      background-color: var(--emerald-soft);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #042f2e;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-danger {
+      background-color: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Banners */
+    .info-banner {
+      background-color: var(--cyan-soft);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #a5f3fc;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .alert-banner {
+      background-color: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Upload Boxes & Previews */
+    .upload-box-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      background-color: var(--bg-input);
+      border: 1.5px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .upload-box-btn.attached {
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      background-color: var(--emerald-soft);
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-top: 6px;
+    }
+
+    .thumb-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    /* Part Visual Box */
+    .part-visual-box {
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: #080d19;
+    }
+
+    .part-visual-box img {
+      width: 100%;
+      max-height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .part-fallback-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.08));
+      border-radius: var(--radius-md);
+      text-align: right;
+    }
+
+    .part-fallback-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .offer-part-tag {
+      background-color: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #ecfdf5;
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Quote Tiers */
+    .quote-tiers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .tier-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tier-card.orig {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-order-orig {
+      width: 100%;
+      background-color: var(--emerald);
+      color: #042f2e;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-order-alt {
+      width: 100%;
+      background-color: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* 5-Step Tracker */
+    .stepper-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .step-pill {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .step-pill.done {
+      background-color: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+    }
+
+    /* Proof Photos Grid */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .proof-box {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .proof-box img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-top: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Chat Box */
+    .chat-messages {
+      max-height: 195px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 84%;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .msg-bubble.me {
+      align-self: flex-start;
+      background-color: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #ecfdf5;
+    }
+
+    .msg-bubble.other {
+      align-self: flex-end;
+      background-color: #1e293b;
+      border: 1px solid var(--border-light);
+      color: #f8fafc;
+    }
+
+    .msg-meta {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Stats & Custody Bar */
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 6px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), #34d399);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, var(--amber), #fbbf24);
+    }
+
+    .progress-fill.danger {
+      background: linear-gradient(90deg, var(--red), #f87171);
+    }
+
+    /* Bottom Tabs with Safe Area */
+    .bottom-tabs {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(19, 28, 49, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+      z-index: 45;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: var(--emerald-soft);
+      color: #6ee7b7;
+      border-color: var(--emerald);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 100;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .star-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .star-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .star-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .role-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .role-tile {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px 6px;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Toast Notification -->
+    <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite"></div>
+
+    <!-- Sticky Header (Logged-in Views) -->
+    <header id="app-topbar" class="topbar hidden">
+      <div class="brand-row">
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="#042f2e" stroke="#042f2e" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.96rem; font-weight:900;">قطعة في الساعة</strong>
+            <span id="top-role-badge" class="chip emerald">عميل منزلي</span>
+          </div>
+          <div id="top-user-sub" style="font-size:0.72rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">01275016544 • حساب موثق</div>
+        </div>
+      </div>
+      <button type="button" class="btn-danger" onclick="window.qetaLogout()">🚪 خروج</button>
+    </header>
+
+    <!-- ======================================================
+         VIEW 1: PUBLIC LOGIN & PARTNER GATEWAY (OTP)
+         ====================================================== -->
+    <main id="view-login" class="view-container">
+      <div style="text-align:center; padding:10px 0 4px;">
+        <div class="logo-badge" style="width:58px; height:58px; margin:0 auto 10px;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="#042f2e" stroke="#042f2e" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 style="font-size:1.45rem; font-weight:900;">قطعة في الساعة</h1>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">أسرع شبكة طوارئ لتوصيل قطع الغيار في القاهرة وضواحيها من كلوت بيك</p>
+      </div>
+
+      <!-- Public Customer Login Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 style="font-size:0.98rem; font-weight:900;">دخول العملاء والمنازل</h2>
+          <span class="chip cyan">🛡️ استرجاع مجاني 3 أيام</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-phone">رقم الموبايل (11 رقم مصري)</label>
+          <input id="login-phone" type="tel" inputmode="numeric" maxlength="11" class="form-input" value="01275016544" placeholder="01012345678" />
+        </div>
+
+        <button type="button" class="btn-primary" onclick="window.qetaLoginCustomer()">
+          <span>تسجيل الدخول كعميل</span>
+        </button>
+      </div>
+
+      <!-- Partner Gateway Trigger -->
+      <button type="button" class="btn-secondary" style="width:100%; border-style:dashed; padding:13px;" onclick="window.qetaTogglePartnerGateway()">
+        <span>🔐 بوابة الشركاء المعتمدين (تاجر كلوت بيك / طيار توصيل)</span>
+      </button>
+
+      <!-- Partner Gateway Form (Mobile + Email + 6-Digit OTP) -->
+      <div id="partner-gateway-card" class="card hidden" style="border-color:rgba(245, 158, 11, 0.45);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:0.94rem; font-weight:900; color:var(--amber);">🔐 دخول الشركاء بالتحقق الثنائي (OTP)</h3>
+          <button type="button" class="btn-secondary" style="padding:4px 9px;" onclick="window.qetaTogglePartnerGateway()">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="partner-role-select">نوع حساب الشريك</label>
+          <select id="partner-role-select" class="form-select">
+            <option value="merchant">🏪 تاجر قطع غيار (كلوت بيك)</option>
+            <option value="driver">🏍️ طيار توصيل معتمد</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="partner-phone">رقم الموبايل (11 رقم مصري) *</label>
+          <input id="partner-phone" type="tel" inputmode="numeric" maxlength="11" class="form-input" placeholder="01012345678" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="partner-email">البريد الإلكتروني للنشاط أو الطيار *</label>
+          <input id="partner-email" type="email" class="form-input" placeholder="partner@qeta-express.eg" />
+        </div>
+
+        <button type="button" id="btn-send-partner-otp" class="btn-secondary" style="width:100%; border-color:var(--amber); color:#fcd34d;" onclick="window.qetaSendPartnerOtp()">
+          <span>📩 إرسال رمز التحقق (OTP)</span>
+        </button>
+
+        <!-- OTP Verification Box -->
+        <div id="partner-otp-section" class="sub-box hidden" style="border-color:var(--emerald);">
+          <div id="partner-demo-otp-banner" class="info-banner" style="text-align:center;">
+            رمز التحقق التجريبي المرسل: <strong id="partner-otp-hint" style="font-size:1rem; letter-spacing:2px;">------</strong>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="partner-otp-input">أدخل رمز التحقق المكوّن من 6 أرقام</label>
+            <input id="partner-otp-input" type="text" inputmode="numeric" maxlength="6" class="form-input" placeholder="000000" style="text-align:center; letter-spacing:6px; font-size:1.1rem;" />
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="partner-resend-timer" style="font-size:0.74rem; color:var(--text-muted);">إعادة الإرسال متاحة بعد 45 ثانية</span>
+            <button type="button" id="btn-resend-otp" class="btn-secondary hidden" style="padding:5px 10px; font-size:0.74rem;" onclick="window.qetaSendPartnerOtp()">إعادة إرسال الرمز</button>
+          </div>
+
+          <button type="button" class="btn-primary" style="margin-top:6px;" onclick="window.qetaVerifyPartnerOtp()">
+            <span>✓ تأكيد الرمز ودخول لوحة الشريك</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsed Developer Quick-Test Drawer (3 Roles Only) -->
+      <button type="button" class="btn-secondary" style="width:100%; border-color:rgba(245, 158, 11, 0.35); color:#fbbf24;" onclick="window.qetaToggleDevDrawer()">
+        <span>🧪 وضع اختبار سريع (للمطور فقط) — إظهار/إخفاء</span>
+      </button>
+
+      <div id="dev-drawer-card" class="card hidden" style="border-color:rgba(245, 158, 11, 0.35);">
+        <div style="font-size:0.76rem; color:var(--amber); font-weight:800;">انتقال مباشر لتجربة الأدوار الثلاثة أثناء التطوير:</div>
+        <div class="role-grid-3">
+          <button type="button" class="role-tile" onclick="window.qetaQuickSwitch('customer')">
+            <span style="font-size:1.25rem;">🏠</span>
+            <span>العميل المنزلي</span>
+          </button>
+          <button type="button" class="role-tile" onclick="window.qetaQuickSwitch('merchant')">
+            <span style="font-size:1.25rem;">🏪</span>
+            <span>تاجر كلوت بيك</span>
+          </button>
+          <button type="button" class="role-tile" onclick="window.qetaQuickSwitch('driver')">
+            <span style="font-size:1.25rem;">🏍️</span>
+            <span>طيار التوصيل</span>
+          </button>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%; font-size:0.76rem;" onclick="window.qetaResetDemo()">
+          <span>🔄 إعادة ضبط البيانات التجريبية</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         VIEW 2: CUSTOMER DASHBOARD
+         ====================================================== -->
+    <main id="view-customer" class="view-container has-topbar has-bottom-nav hidden">
+      <!-- Tab A: Quotes, Live Tracker & Chat -->
+      <section id="c-tab-quotes" style="display:flex; flex-direction:column; gap:14px;">
+        <!-- Warranty Banner -->
+        <div class="card" style="background:linear-gradient(135deg, rgba(16,185,129,0.14), rgba(6,182,212,0.1)); border-color:rgba(16,185,129,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-size:0.9rem; font-weight:900; color:#6ee7b7;">ضمان قطعة في الساعة للعملاء</div>
+              <div style="font-size:0.75rem; color:#cbd5e1; margin-top:2px;">استرجاع مجاني خلال 3 أيام (72 ساعة) بشرط سلامة القطعة والغلاف الأصلي.</div>
+            </div>
+            <span style="font-size:1.6rem;">🛡️</span>
+          </div>
+        </div>
+
+        <!-- Active Request Summary Card -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <span class="chip emerald">طلب نشط الآن</span>
+            <span id="c-req-sector" class="chip cyan">🧭 شرق القاهرة</span>
+          </div>
+
+          <h2 id="c-req-title" style="font-size:1.05rem; font-weight:900;">ترموستات ثلاجة توشيبا نوفروست 14 قدم</h2>
+          <div id="c-req-address" style="font-size:0.8rem; color:var(--amber); font-weight:800;">📍 الزيتون - شارع طومان باي - عمارة 14</div>
+          <div id="c-req-meta" style="font-size:0.76rem; color:var(--text-muted);">التخصص: أجهزة منزلية وتبريد • رسم توضيحي للقطعة</div>
+
+          <!-- Part Visual (Uploaded Photo or Clean SVG Illustration) -->
+          <div id="c-req-visual" class="part-visual-box"></div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span id="c-req-budget" class="chip amber">💰 السعر المستهدف: 450 ج.م</span>
+            <span class="chip cyan">🧾 فاتورة تاجر معتمدة</span>
+          </div>
+
+          <!-- 5-Step Live Order Tracker -->
+          <div id="c-tracker-box" class="hidden" style="margin-top:6px; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:0.84rem; font-weight:900; color:var(--emerald);">🛵 تتبع الطلب المباشر</span>
+              <span id="c-status-label" style="font-size:0.75rem; color:var(--amber); font-weight:800;"></span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <span class="chip amber">🔐 كود تسليم العميل (OTP): <strong id="c-otp-display">4829</strong></span>
+              <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.73rem;" onclick="window.qetaShareOrderStatus()">📤 مشاركة الحالة</button>
+            </div>
+
+            <div class="stepper-5">
+              <div id="c-step-1" class="step-pill done">1. تأكيد العرض</div>
+              <div id="c-step-2" class="step-pill">2. استلام التاجر</div>
+              <div id="c-step-3" class="step-pill">3. جاري التوصيل</div>
+              <div id="c-step-4" class="step-pill">4. بانتظار التوريد</div>
+              <div id="c-step-5" class="step-pill">5. مكتمل ومسوّى</div>
+            </div>
+
+            <!-- Proof of Pickup & Delivery Photos -->
+            <div id="c-proofs-wrap" class="proof-grid hidden">
+              <div id="c-proof-pickup-box" class="proof-box hidden">
+                <div style="font-size:0.7rem; color:var(--emerald); font-weight:800;">📸 إثبات الاستلام (مختوم)</div>
+                <img id="c-proof-pickup-img" src="" alt="إثبات الاستلام" />
+              </div>
+              <div id="c-proof-delivery-box" class="proof-box hidden">
+                <div style="font-size:0.7rem; color:#67e8f9; font-weight:800;">📦 إثبات التسليم للعميل</div>
+                <img id="c-proof-delivery-img" src="" alt="إثبات التسليم" />
+              </div>
+            </div>
+
+            <!-- Conditional Cancellation & Digital Receipt Buttons -->
+            <div id="c-order-actions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <!-- Direct Customer-to-Rider Chat -->
+        <div id="c-chat-card" class="card hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem;">💬 محادثة مباشرة مع الطيار</strong>
+            <span class="chip emerald">متصل بالطلب</span>
+          </div>
+          <div id="c-chat-messages" class="chat-messages"></div>
+          <div class="quick-replies">
+            <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('customer', 'أنا متواجد في العنوان')">أنا متواجد في العنوان</button>
+            <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('customer', 'هل القطعة مختومة؟')">هل القطعة مختومة؟</button>
+            <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('customer', 'معايا كود التسليم OTP')">معايا كود التسليم OTP</button>
+          </div>
+          <div class="chat-input-row">
+            <input id="c-chat-input" type="text" class="form-input" placeholder="اكتب رسالة للطيار..." onkeydown="if(event.key==='Enter') window.qetaSendChatInput('customer')" />
+            <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="window.qetaSendChatInput('customer')">إرسال</button>
+          </div>
+        </div>
+
+        <!-- Merchant Offers List -->
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.92rem;">⚖️ عروض التجار المتاحة (<span id="c-quotes-count">2</span>)</strong>
+          <span style="font-size:0.74rem; color:var(--text-muted);">قارن الأصلي والبديل</span>
+        </div>
+        <div id="c-quotes-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+        <!-- Completed Orders & 72-Hour Return History -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem;">📦 سجل الطلبات وضمان الاسترجاع (72 ساعة)</strong>
+          </div>
+          <div id="c-completed-list" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">لا توجد طلبات مكتملة بعد • يبدأ عداد الـ 3 أيام فور إتمام التسليم والتوريد.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab B: Create New Spare-Part Request -->
+      <section id="c-tab-new" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <h2 style="font-size:1rem; font-weight:900;">➕ طلب قطعة غيار جديدة</h2>
+          <p style="font-size:0.76rem; color:var(--text-muted);">أدخل تفاصيل القطعة والعنوان التفصيلي ليصلك أفضل عرض من تجار كلوت بيك.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="new-part-cat">1. تخصص القطعة</label>
+            <select id="new-part-cat" class="form-select">
+              <option value="أجهزة منزلية وتبريد">أجهزة منزلية وتبريد (غسالات وثلاجات)</option>
+              <option value="تكييف وتهوية">تكييف وتهوية</option>
+              <option value="سباكة وقطع صحية">سباكة وقطع صحية</option>
+              <option value="أرفف ومستلزمات محلات">أرفف ومستلزمات محلات</option>
+              <option value="قطع غيار سيارات">قطع غيار سيارات</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-part-name">2. اسم القطعة وموديل الجهاز *</label>
+            <input id="new-part-name" type="text" class="form-input" placeholder="مثال: ترموستات ثلاجة توشيبا أو درج شارب" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-part-budget">3. السعر المستهدف / ميزانيتك (اختياري - ج.م)</label>
+            <input id="new-part-budget" type="number" inputmode="numeric" class="form-input" placeholder="اتركه فارغاً لتلقي كافة العروض" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">4. صورة القطعة القديمة أو الملصق (اختياري)</label>
+            <input id="new-part-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleNewPartPhoto(this)" />
+            <label for="new-part-file" id="lbl-new-part-photo" class="upload-box-btn">📷 التقط صورة بالكاميرا أو اختر من المعرض</label>
+            <div id="new-part-preview-row" class="preview-row hidden">
+              <img id="new-part-thumb" src="" alt="معاينة القطعة" class="thumb-img" />
+              <div style="flex:1; min-width:0;">
+                <div id="new-part-photo-name" style="font-size:0.76rem; font-weight:800; color:var(--emerald); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">صورة مرفقة</div>
+                <button type="button" class="btn-danger" style="padding:3px 8px; font-size:0.7rem; margin-top:4px;" onclick="window.qetaClearNewPartPhoto()">حذف الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-address-input">5. العنوان التفصيلي للتوصيل (القاهرة وضواحيها) *</label>
+            <input id="order-address-input" type="text" class="form-input" placeholder="مثال: القلج / الخانكة - شارع المحطة - عمارة 12، أو التجمع الخامس..." />
+            <div class="address-chips" id="address-chips">
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('كلوت بيك')">كلوت بيك</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('الزيتون')">الزيتون</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('مصر الجديدة')">مصر الجديدة</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('مدينة نصر')">مدينة نصر</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('حدائق القبة')">حدائق القبة</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('الخانكة / القلج')">الخانكة / القلج</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('وسط البلد')">وسط البلد</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('التجمع الخامس')">التجمع الخامس</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('أكتوبر / الشيخ زايد')">أكتوبر / الشيخ زايد</button>
+              <button type="button" class="addr-chip" onclick="window.qetaApplyAddressChip('شبرا / المرج')">شبرا / المرج</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-part-sector">6. القطاع الجغرافي لتقدير مسار الطيار</label>
+            <select id="new-part-sector" class="form-select">
+              <option value="شرق القاهرة">شرق القاهرة (الزيتون، مصر الجديدة، مدينة نصر)</option>
+              <option value="وسط وكلوت بيك">وسط وكلوت بيك (وسط البلد، حدائق القبة)</option>
+              <option value="شمال والقليوبية">شمال والقليوبية (الخانكة، القلج، شبرا، المرج)</option>
+              <option value="القاهرة الجديدة والتجمع">القاهرة الجديدة والتجمع</option>
+              <option value="الجيزة وأكتوبر">الجيزة وأكتوبر والشيخ زايد</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="window.qetaPublishCustomerRequest()">
+            <span>🚀 نشر الطلب واستقبال عروض التجار</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Customer Bottom Navigation -->
+    <nav id="customer-bottom-nav" class="bottom-tabs hidden">
+      <button type="button" id="tab-btn-quotes" class="tab-btn active" onclick="window.qetaSwitchCustomerTab('quotes')">📋 عروض التجار والتتبع</button>
+      <button type="button" id="tab-btn-new" class="tab-btn" onclick="window.qetaSwitchCustomerTab('new')">➕ طلب قطعة جديدة</button>
+    </nav>
+
+    <!-- ======================================================
+         VIEW 3: KLOT BEK MERCHANT DASHBOARD
+         ====================================================== -->
+    <main id="view-merchant" class="view-container has-topbar hidden">
+      <!-- Merchant Store Status & Stats -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <span class="chip amber">تاجر كلوت بيك معتمد</span>
+            <h2 style="font-size:1rem; font-weight:900; margin-top:4px;">لوحة مبيعات وتسويات التاجر</h2>
+            <div id="m-rating-summary" style="font-size:0.74rem; color:var(--amber); font-weight:800; margin-top:2px;">⭐ تقييم المتجر: 4.9 (142 تقييم)</div>
+          </div>
+          <button type="button" id="btn-m-shop-status" class="chip emerald" style="cursor:pointer; padding:7px 11px;" onclick="window.qetaToggleMerchantStatus()">● مفتوح الآن للتسعير</button>
+        </div>
+
+        <div class="stats-3">
+          <div class="stat-tile">
+            <div id="m-stat-settled" style="font-size:1.1rem; font-weight:900; color:var(--emerald);">7,450</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">المبيعات المسوّاة (ج.م)</div>
+          </div>
+          <div class="stat-tile">
+            <div id="m-stat-pending" style="font-size:1.1rem; font-weight:900; color:var(--amber);">0</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">عهدة عند الطيارين</div>
+          </div>
+          <div class="stat-tile">
+            <div id="m-stat-quotes" style="font-size:1.1rem; font-weight:900; color:#67e8f9;">2</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">العروض النشطة</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming Customer Request & Competitive Pricing Form -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.92rem;">📥 طلب وارد من عميل — أرسل عرضك</strong>
+          <span class="chip cyan">منافسة حية</span>
+        </div>
+
+        <div class="sub-box">
+          <div id="m-req-title" style="font-size:0.92rem; font-weight:900;">ترموستات ثلاجة توشيبا نوفروست 14 قدم</div>
+          <div id="m-req-details" style="font-size:0.75rem; color:var(--text-muted);">التخصص: أجهزة منزلية وتبريد • ميزانية العميل: 450 ج.م</div>
+          <div id="m-req-address" style="font-size:0.78rem; color:var(--amber); font-weight:800;">📍 الزيتون - شارع طومان باي - عمارة 14</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.72rem;" onclick="window.qetaCopyAddress(window.qetaState.activeRequest.address)">📋 نسخ العنوان</button>
+            <a id="m-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.72rem;">🗺️ فتح في الخرائط</a>
+          </div>
+          <div id="m-req-photo-wrap" class="hidden" style="margin-top:6px;">
+            <img id="m-req-photo-img" src="" alt="صورة طلب العميل" style="width:100%; max-height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border-light);" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="m-store-select">اسم المحل في كلوت بيك</label>
+          <select id="m-store-select" class="form-select">
+            <option value="شركة النور للتبريد وقطع الغيار - كلوت بيك|كلوت بيك - وسط البلد|4.9 (142)|35 دقيقة">شركة النور للتبريد وقطع الغيار (كلوت بيك)</option>
+            <option value="مركز الفتح لقطع الغيار - كلوت بيك|كلوت بيك - باب البحر|4.8 (98)|30 دقيقة">مركز الفتح لقطع الغيار (كلوت بيك)</option>
+            <option value="مؤسسة الأمل الهندسية - كلوت بيك|كلوت بيك - رمسيس|4.9 (210)|40 دقيقة">مؤسسة الأمل الهندسية (كلوت بيك)</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="m-orig-price">سعر الأصلي (ج.م) *</label>
+            <input id="m-orig-price" type="number" inputmode="numeric" class="form-input" value="440" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="m-alt-price">سعر البديل (اختياري)</label>
+            <input id="m-alt-price" type="number" inputmode="numeric" class="form-input" value="310" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="m-eta-select">مدة التوصيل المتوقعة (دقيقة)</label>
+          <select id="m-eta-select" class="form-select">
+            <option value="30 دقيقة">30 دقيقة (تجهيز فوري)</option>
+            <option value="35 دقيقة" selected>35 دقيقة</option>
+            <option value="45 دقيقة">45 دقيقة (للضواحي البعيدة)</option>
+            <option value="60 دقيقة">60 دقيقة</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="window.qetaSubmitMerchantOffer()">
+          <span>إرسال عرض السعر للعميل (صالح 15 دقيقة)</span>
+        </button>
+      </div>
+
+      <!-- Cash Handover & Settlement Confirmation -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.92rem;">💵 استلام وتوريد الكاش من الطيارين</strong>
+          <span id="m-settle-count" class="chip amber">0 معلق</span>
+        </div>
+        <div id="m-settlements-list" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:0.78rem; color:var(--text-muted);">لا توجد مبالغ معلقة لدى الطيارين حالياً.</div>
+        </div>
+      </div>
+
+      <!-- 72-Hour Return Requests Review -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.92rem;">🔄 طلبات الاسترجاع (خلال 3 أيام)</strong>
+          <span id="m-returns-count" class="chip cyan">0 طلب</span>
+        </div>
+        <div id="m-returns-list" style="display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:0.78rem; color:var(--text-muted);">لا توجد طلبات استرجاع من العملاء حالياً.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         VIEW 4: DELIVERY RIDER DASHBOARD
+         ====================================================== -->
+    <main id="view-driver" class="view-container has-topbar hidden">
+      <!-- Mandatory Rider KYC Verification -->
+      <div class="card" style="border-color:rgba(16, 185, 129, 0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.94rem;">🪪 ملف توثيق الطيار الإلزامي</strong>
+          <span id="d-kyc-badge" class="chip red">غير موثق</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-muted);">لحماية التجار والعملاء، يُشترط تسجيل الرقم القومي (14 رقم) ورخصة الموتوسيكل وصورهما قبل استلام أي طلب تحصيل كاش.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="d-national-id">الرقم القومي (14 رقم) *</label>
+          <input id="d-national-id" type="text" inputmode="numeric" maxlength="14" class="form-input" placeholder="29501010112345" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="d-license-num">رقم رخصة / لوحة الموتوسيكل *</label>
+          <input id="d-license-num" type="text" class="form-input" placeholder="مثال: ق أ ب 4521 / رخصة 984120" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <input id="d-id-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleDriverDoc('id', this)" />
+            <label for="d-id-file" id="lbl-d-id-img" class="upload-box-btn">📷 صورة البطاقة</label>
+            <div id="d-id-prev-box" class="preview-row hidden">
+              <img id="d-id-thumb" src="" alt="البطاقة" class="thumb-img" style="width:40px; height:40px;" />
+              <div style="flex:1; min-width:0;">
+                <div id="d-id-name" style="font-size:0.66rem; color:var(--emerald); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">مرفقة ✓</div>
+                <button type="button" class="btn-danger" style="padding:2px 6px; font-size:0.64rem; margin-top:2px;" onclick="window.qetaRemoveDriverDoc('id')">إزالة</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <input id="d-lic-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleDriverDoc('license', this)" />
+            <label for="d-lic-file" id="lbl-d-lic-img" class="upload-box-btn">🏍️ رخصة الموتوسيكل</label>
+            <div id="d-lic-prev-box" class="preview-row hidden">
+              <img id="d-lic-thumb" src="" alt="الرخصة" class="thumb-img" style="width:40px; height:40px;" />
+              <div style="flex:1; min-width:0;">
+                <div id="d-lic-name" style="font-size:0.66rem; color:var(--emerald); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">مرفقة ✓</div>
+                <button type="button" class="btn-danger" style="padding:2px 6px; font-size:0.64rem; margin-top:2px;" onclick="window.qetaRemoveDriverDoc('license')">إزالة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="window.qetaSaveDriverKyc()">
+          <span>حفظ وتفعيل التوثيق الفوري</span>
+        </button>
+      </div>
+
+      <!-- Rider Cash Custody (عهدة الكاش) Tracker -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <div style="font-size:0.82rem; font-weight:800; color:var(--text-muted);">عهدة الطيار الحالية (الكاش المحصّل)</div>
+            <div style="font-size:1.25rem; font-weight:900; margin-top:2px;"><span id="d-custody-val">0</span> / 2,000 ج.م</div>
+          </div>
+          <span id="d-custody-status" class="chip emerald">ضمن الحد الآمن</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="d-custody-bar" class="progress-fill"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+          <span>أرباح التوصيل اليوم: <strong id="d-earnings-val" style="color:var(--emerald);">420 ج.م</strong></span>
+          <span>نسبة العهدة: <strong id="d-custody-pct">0%</strong></span>
+        </div>
+
+        <div id="d-kyc-block-alert" class="alert-banner">
+          🔒 حسابك غير موثق بالبطاقة ورخصة الموتوسيكل: ممنوع قبول أو تسليم طلبات تحصيل الكاش لحين إكمال ملف التوثيق أعلاه.
+        </div>
+
+        <div id="d-warn-80-alert" class="info-banner hidden" style="border-color:var(--amber); color:#fcd34d; background:var(--amber-soft);">
+          ⚡ اقتربت من الحد الأقصى للعهدة (80% فأكثر) — جهّز توريد الكاش للتاجر لتجنب إيقاف الطلبات.
+        </div>
+
+        <div id="d-limit-block-alert" class="alert-banner hidden">
+          ⚠️ تم تجاوز حد العهدة المسموح (2,000 ج.م)! تم إيقاف استلام طلبات جديدة تلقائياً لحين توريد الكاش للتاجر.
+        </div>
+
+        <button type="button" id="btn-d-open-remit" class="btn-secondary hidden" style="width:100%; border-color:var(--amber); color:#fcd34d;" onclick="window.qetaOpenRemitModal()">
+          <span>💵 توريد عهدة الكاش للتاجر (جزئي أو كلي)</span>
+        </button>
+      </div>
+
+      <!-- Empty Mission State -->
+      <div id="d-empty-card" class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:2rem;">🛵</div>
+        <strong style="font-size:0.95rem;">لا توجد مهام توصيل نشطة حالياً</strong>
+        <p style="font-size:0.76rem; color:var(--text-muted);">بمجرد اعتماد العميل لأحد عروض تجار كلوت بيك، ستظهر تفاصيل الاستلام والتسليم هنا فوراً.</p>
+      </div>
+
+      <!-- Active Mission Card -->
+      <div id="d-mission-card" class="card hidden" style="border-color:rgba(16, 185, 129, 0.45);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="chip emerald">مهمة توصيل نشطة</span>
+          <span id="d-mission-chip" class="chip amber">المرحلة 1: الاستلام</span>
+        </div>
+
+        <h3 id="d-mission-title" style="font-size:0.96rem; font-weight:900;">ترموستات ثلاجة توشيبا</h3>
+
+        <div class="sub-box">
+          <div style="font-size:0.8rem;">🏪 <strong>الاستلام:</strong> <span id="d-pickup-loc">شركة النور للتبريد - كلوت بيك</span></div>
+          <div style="font-size:0.8rem;">📍 <strong>التسليم:</strong> <span id="d-dropoff-loc">الزيتون - شارع طومان باي - عمارة 14</span></div>
+          <div style="font-size:0.76rem; color:#67e8f9;">🧭 <strong>القطاع:</strong> <span id="d-sector-loc">شرق القاهرة</span></div>
+          <div style="font-size:0.82rem; color:var(--emerald);">💵 <strong>التحصيل عند التسليم (COD):</strong> <span id="d-cod-val">475 ج.م</span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.72rem;" onclick="window.qetaCopyAddress(window.qetaState.activeOrder && window.qetaState.activeOrder.address)">📋 نسخ العنوان</button>
+            <a id="d-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.72rem;">🗺️ خرائط جوجل</a>
+          </div>
+        </div>
+
+        <!-- Step 1: Proof of Pickup Photo -->
+        <div id="d-pickup-proof-box" class="hidden">
+          <label class="form-label">📸 صورة إثبات الاستلام (القطعة داخل الغلاف المختوم) *</label>
+          <input id="d-pickup-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleMissionProof('pickup', this)" />
+          <label for="d-pickup-file" id="lbl-d-pickup-proof" class="upload-box-btn">📷 التقط صورة الغلاف المختوم عند التاجر</label>
+          <div id="d-pickup-proof-prev" class="preview-row hidden">
+            <img id="d-pickup-proof-thumb" src="" alt="إثبات الاستلام" class="thumb-img" />
+            <div style="font-size:0.76rem; color:var(--emerald); font-weight:800;">تم إرفاق صورة إثبات الاستلام ✓</div>
+          </div>
+        </div>
+
+        <!-- Step 3: Proof of Delivery Photo + Customer OTP -->
+        <div id="d-otp-verify-box" class="hidden">
+          <div class="form-group">
+            <label class="form-label">📸 صورة إثبات التسليم للعميل *</label>
+            <input id="d-delivery-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleMissionProof('delivery', this)" />
+            <label for="d-delivery-file" id="lbl-d-delivery-proof" class="upload-box-btn">📷 التقط صورة تسليم القطعة للعميل</label>
+            <div id="d-delivery-proof-prev" class="preview-row hidden">
+              <img id="d-delivery-proof-thumb" src="" alt="إثبات التسليم" class="thumb-img" />
+              <div style="font-size:0.76rem; color:#67e8f9; font-weight:800;">تم إرفاق صورة إثبات التسليم ✓</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:8px;">
+            <label class="form-label" for="d-otp-entry">أدخل كود تسليم العميل (OTP: 4829) لإثبات التسليم *</label>
+            <input id="d-otp-entry" type="text" inputmode="numeric" maxlength="4" class="form-input" placeholder="4829" style="text-align:center; letter-spacing:5px; font-size:1.1rem;" />
+          </div>
+        </div>
+
+        <button type="button" id="btn-d-step" class="btn-primary" onclick="window.qetaAdvanceDriverMission()">
+          <span>1. تأكيد الاستلام من التاجر</span>
+        </button>
+      </div>
+
+      <!-- Direct Rider-to-Customer Chat -->
+      <div id="d-chat-card" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.9rem;">💬 محادثة مباشرة مع العميل</strong>
+          <span class="chip emerald">الطلب النشط</span>
+        </div>
+        <div id="d-chat-messages" class="chat-messages"></div>
+        <div class="quick-replies">
+          <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('driver', 'استلمت القطعة المختومة من التاجر')">استلمت القطعة المختومة</button>
+          <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('driver', 'أنا وصلت عند العنوان')">أنا وصلت عند العنوان</button>
+          <button type="button" class="quick-chip" onclick="window.qetaSendQuickChat('driver', 'ممكن كود التسليم OTP؟')">ممكن كود التسليم OTP؟</button>
+        </div>
+        <div class="chat-input-row">
+          <input id="d-chat-input" type="text" class="form-input" placeholder="اكتب رسالة للعميل..." onkeydown="if(event.key==='Enter') window.qetaSendChatInput('driver')" />
+          <button type="button" class="btn-primary" style="width:auto; padding:0 16px;" onclick="window.qetaSendChatInput('driver')">إرسال</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         MODAL 1: 72-HOUR RETURN REQUEST MODAL (WITH PHOTO PROOF)
+         ====================================================== -->
+    <div id="return-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1rem; font-weight:900;">🔄 طلب استرجاع خلال 3 أيام</h3>
+          <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="window.qetaCloseReturnModal()">✕</button>
+        </div>
+
+        <div class="info-banner">
+          يُشترط لقبول الاسترجاع سلامة القطعة وعدم تركيبها أو تلف غلافها الأصلي خلال 72 ساعة من الاستلام.
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ret-reason">سبب الاسترجاع</label>
+          <select id="ret-reason" class="form-select">
+            <option value="المقاس أو الموديل غير مطابق للجهاز">المقاس أو الموديل غير مطابق للجهاز</option>
+            <option value="تم حل العطل بدون الحاجة للقطعة">تم حل العطل بدون الحاجة للقطعة</option>
+            <option value="تلف ظاهر في التغليف عند الاستلام">تلف ظاهر في التغليف عند الاستلام</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">صورة إثبات سلامة الغلاف المختوم (اختياري)</label>
+          <input id="ret-photo-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="window.qetaHandleReturnPhoto(this)" />
+          <label for="ret-photo-file" id="lbl-ret-photo" class="upload-box-btn">📷 التقط صورة للغلاف المختوم</label>
+          <div id="ret-photo-prev" class="preview-row hidden">
+            <img id="ret-photo-thumb" src="" alt="صورة الغلاف" class="thumb-img" />
+            <div style="font-size:0.75rem; color:var(--emerald); font-weight:800;">تم إرفاق صورة الغلاف ✓</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ret-notes">ملاحظات إضافية للتاجر (اختياري)</label>
+          <input id="ret-notes" type="text" class="form-input" placeholder="مثال: الغلاف مختوم ولم يتم فكه" />
+        </div>
+
+        <button type="button" class="btn-primary" onclick="window.qetaSubmitReturnRequest()">
+          <span>إرسال طلب الاسترجاع للتاجر الآن</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         MODAL 2: DIGITAL RECEIPT & MUTUAL RATING
+         ====================================================== -->
+    <div id="receipt-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1rem; font-weight:900;">🧾 الإيصال الرقمي الموحد</h3>
+          <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="window.qetaCloseReceiptModal()">✕</button>
+        </div>
+        <div id="rec-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         MODAL 3: CONDITIONAL ORDER CANCELLATION
+         ====================================================== -->
+    <div id="cancel-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1rem; font-weight:900;">⚠️ تأكيد إلغاء الطلب</h3>
+          <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="window.qetaCloseCancelModal()">✕</button>
+        </div>
+        <div id="cancel-rule-box" class="info-banner"></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn-secondary" onclick="window.qetaCloseCancelModal()">تراجع</button>
+          <button type="button" class="btn-danger" onclick="window.qetaConfirmCancelOrder()">تأكيد الإلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         MODAL 4: RIDER CASH REMITTANCE MODAL
+         ====================================================== -->
+    <div id="remit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1rem; font-weight:900;">💵 توريد عهدة الكاش للتاجر</h3>
+          <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="window.qetaCloseRemitModal()">✕</button>
+        </div>
+        <div id="remit-modal-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "qeta_express_final_v13";
+      var CUSTODY_LIMIT = 2000;
+      var RETURN_WINDOW_MS = 72 * 60 * 60 * 1000;
+      var QUOTE_TTL_MS = 15 * 60 * 1000;
+
+      var generatedPartnerOtp = "";
+      var partnerOtpInterval = null;
+      var pendingNewPartPhotoData = "";
+      var pendingNewPartPhotoName = "";
+      var pendingReturnPhotoData = "";
+      var activeReturnOrderId = "";
+
+      // Attach inline Web App Manifest for TWA / PWA / AAB readiness
+      (function attachInlineManifest() {
+        try {
+          var iconSvg = encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+              '<rect width="512" height="512" rx="112" fill="#0b1120"/>' +
+              '<rect x="56" y="56" width="400" height="400" rx="88" fill="#10b981"/>' +
+              '<path d="M278 104L144 276h104l-16 132 136-172H264l14-132z" fill="#042f2e"/>' +
+            '</svg>'
+          );
+          var iconUrl = "data:image/svg+xml;charset=utf-8," + iconSvg;
+          var manifestObj = {
+            name: "قطعة في الساعة - Qet'a Express",
+            short_name: "قطعة في الساعة",
+            description: "أسرع شبكة طوارئ لتوصيل قطع الغيار في القاهرة الكبرى وضواحيها من كلوت بيك",
+            start_url: "./index.html",
+            display: "standalone",
+            orientation: "portrait",
+            dir: "rtl",
+            lang: "ar",
+            background_color: "#0b1120",
+            theme_color: "#0b1120",
+            icons: [
+              { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+              { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          var manifestLink = document.getElementById("dynamic-manifest");
+          if (manifestLink) {
+            manifestLink.href = URL.createObjectURL(blob);
+          }
+        } catch (e) {
+          // Ignore manifest blob error in restricted environments
+        }
+      })();
+
+      function createDefaultState() {
+        var now = Date.now();
+        return {
+          currentRole: null,
+          phone: "01275016544",
+          merchantOpen: true,
+          merchantRatingAvg: 4.9,
+          merchantRatingCount: 142,
+          driverRatingAvg: 4.95,
+          driverRatingCount: 86,
+          partnerProfiles: {
+            merchant: { phone: "", email: "", verified: false },
+            driver: { phone: "", email: "", verified: false }
+          },
+          activeRequest: {
+            title: "ترموستات ثلاجة توشيبا نوفروست 14 قدم",
+            category: "أجهزة منزلية وتبريد",
+            address: "الزيتون - شارع طومان باي - عمارة 14",
+            sector: "شرق القاهرة",
+            budget: 450,
+            photoData: "",
+            photoName: ""
+          },
+          quotes: [
+            {
+              id: "q_noor",
+              merchant: "شركة النور للتبريد وقطع الغيار - كلوت بيك",
+              location: "كلوت بيك - وسط البلد",
+              rating: "4.9 (142)",
+              eta: "35 دقيقة",
+              origPrice: 440,
+              altPrice: 310,
+              delivery: 35,
+              expiresAt: now + QUOTE_TTL_MS
+            },
+            {
+              id: "q_fath",
+              merchant: "مركز الفتح لقطع الغيار - كلوت بيك",
+              location: "كلوت بيك - باب البحر",
+              rating: "4.8 (98)",
+              eta: "30 دقيقة",
+              origPrice: 465,
+              altPrice: 295,
+              delivery: 35,
+              expiresAt: now + QUOTE_TTL_MS
+            }
+          ],
+          activeOrder: null,
+          orderChats: {},
+          completedOrders: [],
+          settlements: [],
+          merchantSettledSales: 7450,
+          driverCustodyHeld: 0,
+          driverEarnings: 420,
+          driverKyc: {
+            nationalId: "",
+            licenseNumber: "",
+            idImageData: "",
+            idImageName: "",
+            licenseImageData: "",
+            licenseImageName: "",
+            verified: false
+          }
+        };
+      }
+
+      var state = loadState();
+      window.qetaState = state;
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          var parsed = JSON.parse(raw);
+          var def = createDefaultState();
+          var merged = Object.assign(def, parsed);
+          if (!merged.activeRequest.address) {
+            merged.activeRequest.address = "الزيتون - شارع طومان باي - عمارة 14";
+          }
+          if (!merged.activeRequest.sector) {
+            merged.activeRequest.sector = "شرق القاهرة";
+          }
+          return merged;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast("تنبيه: مساحة التخزين المحلية ممتلئة");
+        }
+      }
+
+      function showToast(msg) {
+        var box = document.getElementById("toast-box");
+        box.textContent = msg;
+        box.classList.remove("hidden");
+        clearTimeout(window._qetaToastTimer);
+        window._qetaToastTimer = setTimeout(function () {
+          box.classList.add("hidden");
+        }, 3200);
+      }
+
+      function formatClockTime() {
+        return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function formatCountdown(ms) {
+        var totalSec = Math.max(0, Math.floor(ms / 1000));
+        var h = Math.floor(totalSec / 3600);
+        var m = Math.floor((totalSec % 3600) / 60);
+        var s = totalSec % 60;
+        return h + "س " + (m < 10 ? "0" + m : m) + "د " + (s < 10 ? "0" + s : s) + "ث";
+      }
+
+      function buildMapsUrl(address) {
+        var q = encodeURIComponent((address || "القاهرة") + ", مصر");
+        return "https://www.google.com/maps/search/?api=1&query=" + q;
+      }
+
+      window.qetaCopyAddress = function (addr) {
+        var text = (addr || "").trim();
+        if (!text) {
+          showToast("لا يوجد نص لنسخه");
+          return;
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("تم النسخ بنجاح ✓");
+        } catch (e) {
+          showToast(text);
+        }
+      };
+
+      function readAndCompressImage(file, maxWidth, callback) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            var scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL("image/jpeg", 0.78), file.name);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function buildDefaultPartSvg(title, category) {
+        var safeTitle = escapeHtml(title || "قطعة غيار معتمدة");
+        var safeCat = escapeHtml(category || "قطع غيار");
+        return (
+          '<div class="part-fallback-card">' +
+            '<div class="part-fallback-icon" aria-hidden="true">' +
+              '<svg width="30" height="30" viewBox="0 0 48 48" fill="none">' +
+                '<circle cx="24" cy="24" r="15" stroke="#10b981" stroke-width="3.2" stroke-dasharray="6 4"/>' +
+                '<circle cx="24" cy="24" r="5.5" fill="#f59e0b"/>' +
+              '</svg>' +
+            '</div>' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div style="font-size:0.88rem; font-weight:900; color:#f8fafc; line-height:1.4; word-break:break-word;">' + safeTitle + '</div>' +
+              '<div style="font-size:0.74rem; color:#94a3b8; margin-top:3px;">التخصص: ' + safeCat + ' • سوق كلوت بيك</div>' +
+              '<div style="font-size:0.73rem; color:#6ee7b7; font-weight:800; margin-top:3px;">✓ تسعير تنافسي بالجنيه المصري (ج.م)</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ======================================================
+      // 1. LOGIN & PARTNER GATEWAY (OTP)
+      // ======================================================
+      window.qetaLoginCustomer = function () {
+        var phone = (document.getElementById("login-phone").value || "").trim();
+        if (!/^01[0125][0-9]{8}$/.test(phone)) {
+          showToast("أدخل رقم موبايل مصري صحيح مكون من 11 رقم");
+          return;
+        }
+        state.phone = phone;
+        state.currentRole = "customer";
+        saveState();
+        renderApp();
+        showToast("مرحباً بك في قطعة في الساعة ✓");
+      };
+
+      window.qetaTogglePartnerGateway = function () {
+        document.getElementById("partner-gateway-card").classList.toggle("hidden");
+      };
+
+      window.qetaToggleDevDrawer = function () {
+        document.getElementById("dev-drawer-card").classList.toggle("hidden");
+      };
+
+      window.qetaSendPartnerOtp = function () {
+        var phone = (document.getElementById("partner-phone").value || "").trim();
+        var email = (document.getElementById("partner-email").value || "").trim();
+
+        if (!/^01[0125][0-9]{8}$/.test(phone)) {
+          showToast("أدخل رقم موبايل مصري صحيح (11 رقم) للشريك");
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showToast("أدخل بريد إلكتروني صحيح للشريك");
+          return;
+        }
+
+        generatedPartnerOtp = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById("partner-otp-hint").textContent = generatedPartnerOtp;
+        document.getElementById("partner-otp-section").classList.remove("hidden");
+        document.getElementById("partner-otp-input").value = "";
+
+        var secLeft = 45;
+        var timerEl = document.getElementById("partner-resend-timer");
+        var resendBtn = document.getElementById("btn-resend-otp");
+        resendBtn.classList.add("hidden");
+        timerEl.classList.remove("hidden");
+        timerEl.textContent = "إعادة الإرسال متاحة بعد " + secLeft + " ثانية";
+
+        clearInterval(partnerOtpInterval);
+        partnerOtpInterval = setInterval(function () {
+          secLeft -= 1;
+          if (secLeft <= 0) {
+            clearInterval(partnerOtpInterval);
+            timerEl.classList.add("hidden");
+            resendBtn.classList.remove("hidden");
+          } else {
+            timerEl.textContent = "إعادة الإرسال متاحة بعد " + secLeft + " ثانية";
+          }
+        }, 1000);
+
+        showToast("تم إرسال رمز التحقق OTP إلى الموبايل والبريد الإلكتروني ✓");
+      };
+
+      window.qetaVerifyPartnerOtp = function () {
+        var entered = (document.getElementById("partner-otp-input").value || "").trim();
+        var role = document.getElementById("partner-role-select").value;
+        var phone = (document.getElementById("partner-phone").value || "").trim();
+        var email = (document.getElementById("partner-email").value || "").trim();
+
+        if (!generatedPartnerOtp || entered !== generatedPartnerOtp) {
+          showToast("رمز التحقق غير صحيح • راجع الرمز الظاهر في التنبيه");
+          return;
+        }
+
+        clearInterval(partnerOtpInterval);
+        state.partnerProfiles[role] = {
+          phone: phone,
+          email: email,
+          verified: true
+        };
+        state.phone = phone;
+        state.currentRole = role;
+        saveState();
+        renderApp();
+        showToast(role === "merchant" ? "تم توثيق ودخول لوحة تاجر كلوت بيك ✓" : "تم توثيق ودخول لوحة طيار التوصيل ✓");
+      };
+
+      window.qetaQuickSwitch = function (role) {
+        state.currentRole = role;
+        saveState();
+        renderApp();
+      };
+
+      window.qetaLogout = function () {
+        state.currentRole = null;
+        saveState();
+        renderApp();
+        showToast("تم تسجيل الخروج");
+      };
+
+      window.qetaResetDemo = function () {
+        localStorage.removeItem(STORAGE_KEY);
+        state = createDefaultState();
+        window.qetaState = state;
+        saveState();
+        renderApp();
+        showToast("تمت إعادة ضبط البيانات التجريبية بالكامل ✓");
+      };
+
+      // ======================================================
+      // 2. CUSTOMER ACTIONS & FREE-TEXT ADDRESS
+      // ======================================================
+      window.qetaSwitchCustomerTab = function (tabName) {
+        var isQuotes = tabName === "quotes";
+        document.getElementById("c-tab-quotes").classList.toggle("hidden", !isQuotes);
+        document.getElementById("c-tab-new").classList.toggle("hidden", isQuotes);
+        document.getElementById("tab-btn-quotes").classList.toggle("active", isQuotes);
+        document.getElementById("tab-btn-new").classList.toggle("active", !isQuotes);
+        if (!isQuotes) {
+          var addrInput = document.getElementById("order-address-input");
+          if (addrInput && !addrInput.value && state.activeRequest.address) {
+            addrInput.value = state.activeRequest.address;
+          }
+        }
+      };
+
+      window.qetaApplyAddressChip = function (areaText) {
+        var input = document.getElementById("order-address-input");
+        var cur = (input.value || "").trim();
+        if (!cur) {
+          input.value = areaText + " - ";
+        } else if (cur.indexOf(areaText) === -1) {
+          input.value = areaText + " - " + cur;
+        }
+        input.focus();
+      };
+
+      window.qetaHandleNewPartPhoto = function (inputEl) {
+        var file = inputEl.files && inputEl.files[0];
+        readAndCompressImage(file, 850, function (dataUrl, fileName) {
+          pendingNewPartPhotoData = dataUrl;
+          pendingNewPartPhotoName = fileName || "صورة القطعة";
+          document.getElementById("lbl-new-part-photo").classList.add("attached");
+          document.getElementById("lbl-new-part-photo").textContent = "✅ تغيير صورة القطعة";
+          document.getElementById("new-part-preview-row").classList.remove("hidden");
+          document.getElementById("new-part-thumb").src = dataUrl;
+          document.getElementById("new-part-photo-name").textContent = pendingNewPartPhotoName;
+          showToast("تم إرفاق صورة القطعة بنجاح ✓");
+        });
+      };
+
+      window.qetaClearNewPartPhoto = function () {
+        pendingNewPartPhotoData = "";
+        pendingNewPartPhotoName = "";
+        document.getElementById("new-part-file").value = "";
+        document.getElementById("lbl-new-part-photo").classList.remove("attached");
+        document.getElementById("lbl-new-part-photo").textContent = "📷 التقط صورة بالكاميرا أو اختر من المعرض";
+        document.getElementById("new-part-preview-row").classList.add("hidden");
+      };
+
+      window.qetaPublishCustomerRequest = function () {
+        var title = (document.getElementById("new-part-name").value || "").trim();
+        var category = document.getElementById("new-part-cat").value;
+        var budget = Number(document.getElementById("new-part-budget").value || 0);
+        var address = (document.getElementById("order-address-input").value || "").trim();
+        var sector = document.getElementById("new-part-sector").value;
+
+        if (!title) {
+          showToast("اكتب اسم القطعة وموديل الجهاز أولاً");
+          return;
+        }
+        if (address.length < 6) {
+          showToast("اكتب العنوان التفصيلي للتوصيل (المنطقة والشارع أو علامة مميزة)");
+          document.getElementById("order-address-input").focus();
+          return;
+        }
+
+        state.activeRequest = {
+          title: title,
+          category: category,
+          address: address,
+          sector: sector,
+          budget: budget > 0 ? budget : 0,
+          photoData: pendingNewPartPhotoData,
+          photoName: pendingNewPartPhotoName
+        };
+
+        var now = Date.now();
+        state.quotes.forEach(function (q) {
+          q.expiresAt = now + QUOTE_TTL_MS;
+        });
+
+        saveState();
+        window.qetaSwitchCustomerTab("quotes");
+        renderCustomerDashboard();
+        showToast("تم نشر طلبك لتجار كلوت بيك بنجاح 🚀");
+      };
+
+      window.qetaOrderQuote = function (quoteId, tier) {
+        if (!state.merchantOpen) {
+          showToast("عذراً، المتجر مشغول مؤقتاً الآن • حاول بعد قليل");
+          return;
+        }
+        var quote = state.quotes.find(function (q) { return q.id === quoteId; });
+        if (!quote) return;
+        if (quote.expiresAt && Date.now() > quote.expiresAt) {
+          showToast("انتهت صلاحية هذا العرض (15 دقيقة) • اطلب تحديث السعر");
+          return;
+        }
+
+        var partPrice = tier === "orig" ? quote.origPrice : quote.altPrice;
+        var tierLabel = tier === "orig" ? "قطعة أصلية" : "بديل درجة أولى";
+        var total = partPrice + quote.delivery;
+        var orderId = "ord_" + Date.now();
+
+        state.activeOrder = {
+          id: orderId,
+          partTitle: state.activeRequest.title,
+          tierLabel: tierLabel,
+          merchant: quote.merchant,
+          address: state.activeRequest.address,
+          sector: state.activeRequest.sector,
+          partPrice: partPrice,
+          delivery: quote.delivery,
+          total: total,
+          otp: "4829",
+          status: 1,
+          pickupProofData: "",
+          deliveryProofData: ""
+        };
+
+        state.orderChats[orderId] = [
+          {
+            sender: "driver",
+            text: "أهلاً بك! تم اعتماد طلبك إلى (" + state.activeRequest.address + ") وسأتوجه للتاجر في كلوت بيك فوراً.",
+            time: formatClockTime()
+          }
+        ];
+
+        saveState();
+        renderCustomerDashboard();
+        showToast("تم اعتماد العرض وإرساله للطيار • كود التسليم: 4829");
+      };
+
+      window.qetaOpenCancelModal = function () {
+        var ord = state.activeOrder;
+        if (!ord || ord.status >= 4) return;
+        var ruleBox = document.getElementById("cancel-rule-box");
+        if (ord.status === 1) {
+          ruleBox.textContent = "الطيار لم يستلم القطعة من التاجر بعد — يمكنك إلغاء الطلب مجاناً بدون أي رسوم.";
+        } else {
+          ruleBox.textContent = "الطيار تحرك بالفعل بالقطعة نحو عنوانك — في حالة الإلغاء الآن تُحتسب رسوم توصيل فقط (" + ord.delivery + " ج.م).";
+        }
+        document.getElementById("cancel-modal").classList.remove("hidden");
+      };
+
+      window.qetaCloseCancelModal = function () {
+        document.getElementById("cancel-modal").classList.add("hidden");
+      };
+
+      window.qetaConfirmCancelOrder = function () {
+        var ord = state.activeOrder;
+        window.qetaCloseCancelModal();
+        if (!ord || ord.status >= 4) return;
+        var fee = ord.status >= 2 ? ord.delivery : 0;
+        state.activeOrder = null;
+        saveState();
+        renderCustomerDashboard();
+        showToast(fee > 0 ? "تم الإلغاء مع احتساب رسوم التوصيل (" + fee + " ج.م)" : "تم إلغاء الطلب مجاناً ✓");
+      };
+
+      window.qetaShareOrderStatus = function () {
+        var ord = state.activeOrder;
+        if (!ord) return;
+        var statusMap = {
+          1: "تم اعتماد العرض وبانتظار استلام الطيار",
+          2: "استلم الطيار القطعة المختومة من التاجر",
+          3: "الطيار في الطريق للتسليم",
+          4: "تم التسليم وبانتظار التوريد",
+          5: "مكتمل ومسوّى"
+        };
+        var summary = "قطعة في الساعة | متابعة طلب: " + ord.partTitle + " (" + ord.tierLabel + ") — الحالة: " + (statusMap[ord.status] || "") + " — العنوان: " + ord.address;
+        window.qetaCopyAddress(summary);
+      };
+
+      window.qetaOpenReturnModal = function (orderId) {
+        activeReturnOrderId = orderId;
+        pendingReturnPhotoData = "";
+        document.getElementById("ret-notes").value = "";
+        document.getElementById("ret-photo-file").value = "";
+        document.getElementById("lbl-ret-photo").classList.remove("attached");
+        document.getElementById("lbl-ret-photo").textContent = "📷 التقط صورة للغلاف المختوم";
+        document.getElementById("ret-photo-prev").classList.add("hidden");
+        document.getElementById("return-modal").classList.remove("hidden");
+      };
+
+      window.qetaCloseReturnModal = function () {
+        document.getElementById("return-modal").classList.add("hidden");
+      };
+
+      window.qetaHandleReturnPhoto = function (inputEl) {
+        var file = inputEl.files && inputEl.files[0];
+        readAndCompressImage(file, 850, function (dataUrl) {
+          pendingReturnPhotoData = dataUrl;
+          document.getElementById("lbl-ret-photo").classList.add("attached");
+          document.getElementById("lbl-ret-photo").textContent = "✅ تم إرفاق صورة الغلاف";
+          document.getElementById("ret-photo-prev").classList.remove("hidden");
+          document.getElementById("ret-photo-thumb").src = dataUrl;
+        });
+      };
+
+      window.qetaSubmitReturnRequest = function () {
+        var ord = (state.completedOrders || []).find(function (o) { return o.id === activeReturnOrderId; });
+        if (!ord) return;
+        ord.returnStatus = "pending";
+        ord.returnReason = document.getElementById("ret-reason").value;
+        ord.returnNotes = (document.getElementById("ret-notes").value || "").trim();
+        ord.returnPhotoData = pendingReturnPhotoData;
+        saveState();
+        window.qetaCloseReturnModal();
+        renderCustomerDashboard();
+        showToast("تم إرسال طلب الاسترجاع للتاجر للمراجعة ✓");
+      };
+
+      window.qetaOpenReceiptModal = function (orderId) {
+        var ord = (state.completedOrders || []).find(function (o) { return o.id === orderId; });
+        if (!ord && state.activeOrder && state.activeOrder.id === orderId) {
+          ord = {
+            id: state.activeOrder.id,
+            partTitle: state.activeOrder.partTitle,
+            tierLabel: state.activeOrder.tierLabel || "قطعة أصلية",
+            merchant: state.activeOrder.merchant,
+            address: state.activeOrder.address,
+            partPrice: state.activeOrder.partPrice,
+            delivery: state.activeOrder.delivery,
+            total: state.activeOrder.total,
+            otp: state.activeOrder.otp,
+            deliveredAt: Date.now(),
+            pickupProofData: state.activeOrder.pickupProofData,
+            deliveryProofData: state.activeOrder.deliveryProofData,
+            customerRated: false
+          };
+        }
+        if (!ord) return;
+
+        var deadline = new Date((ord.deliveredAt || Date.now()) + RETURN_WINDOW_MS);
+        var deadlineStr = deadline.toLocaleDateString("ar-EG") + " " + deadline.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+
+        var proofsHtml = "";
+        if (ord.pickupProofData || ord.deliveryProofData) {
+          proofsHtml =
+            '<div class="proof-grid">' +
+              (ord.pickupProofData ? '<div class="proof-box"><div style="font-size:0.7rem; color:var(--emerald); font-weight:800;">إثبات الاستلام</div><img src="' + ord.pickupProofData + '" alt="استلام" /></div>' : '') +
+              (ord.deliveryProofData ? '<div class="proof-box"><div style="font-size:0.7rem; color:#67e8f9; font-weight:800;">إثبات التسليم</div><img src="' + ord.deliveryProofData + '" alt="تسليم" /></div>' : '') +
+            '</div>';
+        }
+
+        var ratingHtml = ord.customerRated
+          ? '<div class="chip emerald" style="justify-content:center;">⭐ شكراً لتقييمك للتاجر والطيار!</div>'
+          : '<div class="sub-box" style="text-align:center;">' +
+              '<div style="font-size:0.78rem; font-weight:800;">قيّم جودة القطعة وسرعة الطيار</div>' +
+              '<div class="star-row">' +
+                [1, 2, 3, 4, 5].map(function (n) {
+                  return '<button type="button" class="star-btn" onclick="window.qetaRateOrder(\'' + ord.id + '\', ' + n + ')">' + n + ' ⭐</button>';
+                }).join("") +
+              '</div>' +
+            '</div>';
+
+        document.getElementById("rec-body").innerHTML =
+          '<div class="sub-box">' +
+            '<div style="font-size:0.86rem; font-weight:900;">' + ord.partTitle + '</div>' +
+            '<div style="font-size:0.76rem; color:var(--text-muted);">التاجر: ' + ord.merchant + '</div>' +
+            '<div style="font-size:0.76rem; color:var(--amber);">📍 العنوان: ' + (ord.address || "") + '</div>' +
+            '<div style="font-size:0.76rem; color:var(--text-muted);">سعر القطعة: ' + (ord.partPrice || (ord.total - 35)) + ' ج.م • التوصيل: ' + (ord.delivery || 35) + ' ج.م</div>' +
+            '<div style="font-size:0.85rem; color:var(--emerald); font-weight:900;">الإجمالي المدفوع: ' + ord.total + ' ج.م (كود OTP: ' + (ord.otp || "4829") + ')</div>' +
+            '<div style="font-size:0.74rem; color:#67e8f9; font-weight:800;">🛡️ ينتهي ضمان الاسترجاع في: ' + deadlineStr + '</div>' +
+          '</div>' +
+          proofsHtml +
+          ratingHtml;
+
+        document.getElementById("receipt-modal").classList.remove("hidden");
+      };
+
+      window.qetaCloseReceiptModal = function () {
+        document.getElementById("receipt-modal").classList.add("hidden");
+      };
+
+      window.qetaRateOrder = function (orderId, stars) {
+        var ord = (state.completedOrders || []).find(function (o) { return o.id === orderId; });
+        if (ord) ord.customerRated = true;
+        state.merchantRatingCount = (state.merchantRatingCount || 142) + 1;
+        state.merchantRatingAvg = Number((((state.merchantRatingAvg || 4.9) * (state.merchantRatingCount - 1) + stars) / state.merchantRatingCount).toFixed(2));
+        saveState();
+        window.qetaOpenReceiptModal(orderId);
+        showToast("تم تسجيل تقييمك (" + stars + " نجوم) بنجاح ⭐");
+      };
+
+      // ======================================================
+      // 3. CHAT ACTIONS (CUSTOMER <-> RIDER)
+      // ======================================================
+      function pushOrderChatMessage(sender, text) {
+        if (!state.activeOrder || !text) return;
+        var oid = state.activeOrder.id;
+        if (!state.orderChats[oid]) state.orderChats[oid] = [];
+        state.orderChats[oid].push({
+          sender: sender,
+          text: text,
+          time: formatClockTime()
+        });
+        saveState();
+        renderChatWidgets();
+      }
+
+      window.qetaSendQuickChat = function (sender, text) {
+        pushOrderChatMessage(sender, text);
+      };
+
+      window.qetaSendChatInput = function (sender) {
+        var inputId = sender === "customer" ? "c-chat-input" : "d-chat-input";
+        var el = document.getElementById(inputId);
+        var txt = (el.value || "").trim();
+        if (!txt) return;
+        el.value = "";
+        pushOrderChatMessage(sender, txt);
+      };
+
+      function renderChatWidgets() {
+        var cCard = document.getElementById("c-chat-card");
+        var dCard = document.getElementById("d-chat-card");
+        if (!state.activeOrder) {
+          cCard.classList.add("hidden");
+          dCard.classList.add("hidden");
+          return;
+        }
+        cCard.classList.remove("hidden");
+        dCard.classList.remove("hidden");
+
+        var msgs = state.orderChats[state.activeOrder.id] || [];
+        renderChatList("c-chat-messages", msgs, "customer");
+        renderChatList("d-chat-messages", msgs, "driver");
+      }
+
+      function renderChatList(containerId, msgs, viewerRole) {
+        var box = document.getElementById(containerId);
+        if (!box) return;
+        box.innerHTML = "";
+        msgs.forEach(function (m) {
+          var isMe = m.sender === viewerRole;
+          var senderLabel = m.sender === "customer" ? "العميل" : "الطيار";
+          var div = document.createElement("div");
+          div.className = "msg-bubble " + (isMe ? "me" : "other");
+          div.innerHTML =
+            '<div>' + m.text + '</div>' +
+            '<div class="msg-meta">' + senderLabel + ' • ' + m.time + '</div>';
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // ======================================================
+      // 4. MERCHANT ACTIONS
+      // ======================================================
+      window.qetaToggleMerchantStatus = function () {
+        state.merchantOpen = !state.merchantOpen;
+        saveState();
+        renderMerchantDashboard();
+        showToast(state.merchantOpen ? "حالة المتجر: مفتوح الآن للتسعير ✓" : "حالة المتجر: مشغول مؤقتاً");
+      };
+
+      window.qetaSubmitMerchantOffer = function () {
+        var origPrice = Number(document.getElementById("m-orig-price").value || 0);
+        var altPrice = Number(document.getElementById("m-alt-price").value || 0);
+        var etaVal = document.getElementById("m-eta-select").value || "35 دقيقة";
+        var parts = document.getElementById("m-store-select").value.split("|");
+
+        if (origPrice <= 0) {
+          showToast("أدخل سعر القطعة الأصلية أولاً");
+          return;
+        }
+
+        var merchantName = parts[0];
+        var quoteObj = {
+          id: "q_" + Date.now(),
+          merchant: merchantName,
+          location: parts[1] || "كلوت بيك - وسط البلد",
+          rating: (state.merchantRatingAvg || 4.9) + " (" + (state.merchantRatingCount || 142) + ")",
+          eta: etaVal,
+          origPrice: origPrice,
+          altPrice: altPrice > 0 ? altPrice : null,
+          delivery: 35,
+          expiresAt: Date.now() + QUOTE_TTL_MS
+        };
+
+        var idx = state.quotes.findIndex(function (q) { return q.merchant === merchantName; });
+        if (idx >= 0) {
+          state.quotes[idx] = quoteObj;
+        } else {
+          state.quotes.unshift(quoteObj);
+        }
+
+        saveState();
+        renderMerchantDashboard();
+        showToast("تم إرسال عرض السعر للعميل (صالح لمدة 15 دقيقة) ✓");
+      };
+
+      window.qetaConfirmCashSettlement = function (orderId, isPartial) {
+        var item = (state.settlements || []).find(function (s) { return s.orderId === orderId; });
+        if (!item || item.settled) return;
+
+        var remaining = typeof item.remainingAmount === "number" ? item.remainingAmount : item.partPrice;
+        var payNow = isPartial ? Math.ceil(remaining / 2) : remaining;
+
+        item.remainingAmount = Math.max(0, remaining - payNow);
+        state.driverCustodyHeld = Math.max(0, (state.driverCustodyHeld || 0) - payNow);
+        state.merchantSettledSales = (state.merchantSettledSales || 0) + payNow;
+
+        if (item.remainingAmount === 0) {
+          item.settled = true;
+          if (state.activeOrder && state.activeOrder.id === item.orderId) {
+            state.activeOrder.status = 5;
+          }
+          var exists = (state.completedOrders || []).some(function (o) { return o.id === item.orderId; });
+          if (!exists) {
+            state.completedOrders.push({
+              id: item.orderId,
+              partTitle: item.partTitle,
+              tierLabel: item.tierLabel || "قطعة أصلية",
+              merchant: item.merchant,
+              address: item.address,
+              partPrice: item.partPrice,
+              delivery: item.delivery || 35,
+              total: item.total,
+              otp: "4829",
+              pickupProofData: item.pickupProofData || "",
+              deliveryProofData: item.deliveryProofData || "",
+              deliveredAt: Date.now(),
+              returnStatus: "none",
+              returnReason: "",
+              returnNotes: "",
+              returnPhotoData: "",
+              customerRated: false
+            });
+          }
+          showToast("تم توريد كامل العهدة (" + payNow + " ج.م) وإغلاق التسوية ✓");
+        } else {
+          showToast("تم توريد دفعة جزئية (" + payNow + " ج.م) • المتبقي: " + item.remainingAmount + " ج.م");
+        }
+
+        saveState();
+        if (state.currentRole === "merchant") renderMerchantDashboard();
+        if (state.currentRole === "driver") renderDriverDashboard();
+      };
+
+      window.qetaRateDriverByMerchant = function (orderId, stars) {
+        var item = (state.settlements || []).find(function (s) { return s.orderId === orderId; });
+        if (item) item.merchantRatedDriver = true;
+        state.driverRatingCount = (state.driverRatingCount || 86) + 1;
+        state.driverRatingAvg = Number((((state.driverRatingAvg || 4.95) * (state.driverRatingCount - 1) + stars) / state.driverRatingCount).toFixed(2));
+        saveState();
+        renderMerchantDashboard();
+        showToast("تم تقييم التزام الطيار (" + stars + " نجوم) ⭐");
+      };
+
+      window.qetaHandleMerchantReturn = function (orderId, decision) {
+        var ord = (state.completedOrders || []).find(function (o) { return o.id === orderId; });
+        if (!ord) return;
+        ord.returnStatus = decision;
+        saveState();
+        renderMerchantDashboard();
+        showToast(decision === "approved" ? "تم اعتماد طلب الاسترجاع ✓" : "تم رفض طلب الاسترجاع");
+      };
+
+      // ======================================================
+      // 5. DRIVER KYC, CUSTODY, REMITTANCE & MISSION ACTIONS
+      // ======================================================
+      function isDriverKycComplete() {
+        var k = state.driverKyc || {};
+        return (
+          /^[0-9]{14}$/.test(k.nationalId || "") &&
+          (k.licenseNumber || "").trim().length >= 4 &&
+          Boolean(k.idImageData) &&
+          Boolean(k.licenseImageData)
+        );
+      }
+
+      window.qetaHandleDriverDoc = function (docType, inputEl) {
+        var file = inputEl.files && inputEl.files[0];
+        readAndCompressImage(file, 850, function (dataUrl, fileName) {
+          if (docType === "id") {
+            state.driverKyc.idImageData = dataUrl;
+            state.driverKyc.idImageName = fileName || "البطاقة.jpg";
+            showToast("تم إرفاق صورة البطاقة الشخصية ✓");
+          } else {
+            state.driverKyc.licenseImageData = dataUrl;
+            state.driverKyc.licenseImageName = fileName || "الرخصة.jpg";
+            showToast("تم إرفاق صورة رخصة الموتوسيكل ✓");
+          }
+          saveState();
+          renderDriverDashboard();
+        });
+      };
+
+      window.qetaRemoveDriverDoc = function (docType) {
+        if (docType === "id") {
+          state.driverKyc.idImageData = "";
+          state.driverKyc.idImageName = "";
+          document.getElementById("d-id-file").value = "";
+        } else {
+          state.driverKyc.licenseImageData = "";
+          state.driverKyc.licenseImageName = "";
+          document.getElementById("d-lic-file").value = "";
+        }
+        state.driverKyc.verified = isDriverKycComplete();
+        saveState();
+        renderDriverDashboard();
+        showToast("تمت إزالة الصورة");
+      };
+
+      window.qetaSaveDriverKyc = function () {
+        var nid = (document.getElementById("d-national-id").value || "").trim();
+        var lic = (document.getElementById("d-license-num").value || "").trim();
+
+        if (!/^[0-9]{14}$/.test(nid)) {
+          showToast("أدخل الرقم القومي الصحيح (14 رقم)");
+          return;
+        }
+        if (lic.length < 4) {
+          showToast("أدخل رقم رخصة أو لوحة الموتوسيكل");
+          return;
+        }
+        if (!state.driverKyc.idImageData || !state.driverKyc.licenseImageData) {
+          showToast("أرفق صورة البطاقة الشخصية وصورة رخصة الموتوسيكل أولاً");
+          return;
+        }
+
+        state.driverKyc.nationalId = nid;
+        state.driverKyc.licenseNumber = lic;
+        state.driverKyc.verified = true;
+        saveState();
+        renderDriverDashboard();
+        showToast("تم توثيق ملف الطيار وتفعيل استلام طلبات الكاش ✓");
+      };
+
+      window.qetaOpenRemitModal = function () {
+        var unsettled = (state.settlements || []).filter(function (s) { return !s.settled; });
+        var body = document.getElementById("remit-modal-body");
+        if (unsettled.length === 0) {
+          body.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted);">لا توجد مبالغ عهدة معلقة حالياً.</div>';
+        } else {
+          body.innerHTML = unsettled.map(function (s) {
+            var rem = typeof s.remainingAmount === "number" ? s.remainingAmount : s.partPrice;
+            return (
+              '<div class="sub-box">' +
+                '<div style="font-size:0.86rem; font-weight:900;">' + s.merchant + '</div>' +
+                '<div style="font-size:0.76rem; color:var(--text-muted);">الطلب: ' + s.partTitle + '</div>' +
+                '<div style="font-size:0.84rem; color:var(--amber); font-weight:900;">المبلغ المستحق للتوريد: ' + rem + ' ج.م</div>' +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">' +
+                  '<button type="button" class="btn-secondary" style="font-size:0.75rem;" onclick="window.qetaDriverRemitAction(\'' + s.orderId + '\', true)">توريد جزئي (50%)</button>' +
+                  '<button type="button" class="btn-primary" style="padding:8px; font-size:0.75rem;" onclick="window.qetaDriverRemitAction(\'' + s.orderId + '\', false)">✓ توريد الكامل</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+        document.getElementById("remit-modal").classList.remove("hidden");
+      };
+
+      window.qetaCloseRemitModal = function () {
+        document.getElementById("remit-modal").classList.add("hidden");
+      };
+
+      window.qetaDriverRemitAction = function (orderId, isPartial) {
+        window.qetaConfirmCashSettlement(orderId, isPartial);
+        window.qetaOpenRemitModal();
+      };
+
+      window.qetaHandleMissionProof = function (stage, inputEl) {
+        var ord = state.activeOrder;
+        if (!ord) return;
+        var file = inputEl.files && inputEl.files[0];
+        readAndCompressImage(file, 850, function (dataUrl) {
+          if (stage === "pickup") {
+            ord.pickupProofData = dataUrl;
+            showToast("تم التقاط صورة إثبات الاستلام (الغلاف المختوم) ✓");
+          } else {
+            ord.deliveryProofData = dataUrl;
+            showToast("تم التقاط صورة إثبات التسليم ✓");
+          }
+          saveState();
+          renderDriverDashboard();
+        });
+      };
+
+      window.qetaAdvanceDriverMission = function () {
+        var ord = state.activeOrder;
+        if (!ord) return;
+
+        if (!isDriverKycComplete()) {
+          showToast("أكمل ملف توثيق البطاقة ورخصة الموتوسيكل أولاً");
+          return;
+        }
+
+        if (ord.status === 1) {
+          if ((state.driverCustodyHeld || 0) >= CUSTODY_LIMIT) {
+            showToast("تجاوزت حد العهدة المسموح (2,000 ج.م)! ورّد الكاش للتاجر أولاً");
+            return;
+          }
+          if (!ord.pickupProofData) {
+            showToast("التقط صورة إثبات الاستلام (الغلاف المختوم) عند التاجر أولاً");
+            return;
+          }
+          ord.status = 2;
+          pushOrderChatMessage("driver", "تم استلام القطعة المختومة من التاجر وتوثيقها بالصورة.");
+          saveState();
+          renderDriverDashboard();
+          showToast("تم تأكيد الاستلام من التاجر ✓");
+          return;
+        }
+
+        if (ord.status === 2) {
+          ord.status = 3;
+          pushOrderChatMessage("driver", "أنا في الطريق إليك الآن، برجاء تجهيز كود التسليم OTP.");
+          saveState();
+          renderDriverDashboard();
+          showToast("جاري التحرك إلى العميل • اطلب كود OTP عند التسليم");
+          return;
+        }
+
+        if (ord.status === 3) {
+          if (!ord.deliveryProofData) {
+            showToast("التقط صورة إثبات التسليم للعميل أولاً");
+            return;
+          }
+          var enteredOtp = (document.getElementById("d-otp-entry").value || "").trim();
+          if (enteredOtp !== ord.otp) {
+            showToast("كود التسليم غير صحيح • اطلب كود OTP (4829) من العميل");
+            document.getElementById("d-otp-entry").focus();
+            return;
+          }
+
+          ord.status = 4;
+          state.driverCustodyHeld = (state.driverCustodyHeld || 0) + ord.partPrice;
+          state.driverEarnings = (state.driverEarnings || 0) + ord.delivery;
+
+          state.settlements.push({
+            orderId: ord.id,
+            partTitle: ord.partTitle,
+            tierLabel: ord.tierLabel,
+            merchant: ord.merchant,
+            address: ord.address,
+            partPrice: ord.partPrice,
+            remainingAmount: ord.partPrice,
+            delivery: ord.delivery,
+            total: ord.total,
+            pickupProofData: ord.pickupProofData,
+            deliveryProofData: ord.deliveryProofData,
+            settled: false,
+            merchantRatedDriver: false
+          });
+
+          pushOrderChatMessage("driver", "تم تسليم القطعة وتوثيقها وتحصيل " + ord.total + " ج.م بنجاح!");
+          document.getElementById("d-otp-entry").value = "";
+          saveState();
+          renderDriverDashboard();
+          showToast("تم التسليم وتحصيل الكاش • بانتظار توريد العهدة للتاجر");
+        }
+      };
+
+      // ======================================================
+      // 6. RENDER FUNCTIONS
+      // ======================================================
+      function renderApp() {
+        var role = state.currentRole;
+        var topbar = document.getElementById("app-topbar");
+        var vLogin = document.getElementById("view-login");
+        var vCust = document.getElementById("view-customer");
+        var vMerch = document.getElementById("view-merchant");
+        var vDriv = document.getElementById("view-driver");
+        var cNav = document.getElementById("customer-bottom-nav");
+
+        vLogin.classList.add("hidden");
+        vCust.classList.add("hidden");
+        vMerch.classList.add("hidden");
+        vDriv.classList.add("hidden");
+        cNav.classList.add("hidden");
+
+        if (!role) {
+          topbar.classList.add("hidden");
+          vLogin.classList.remove("hidden");
+          return;
+        }
+
+        topbar.classList.remove("hidden");
+        var badge = document.getElementById("top-role-badge");
+        var sub = document.getElementById("top-user-sub");
+
+        if (role === "customer") {
+          badge.className = "chip emerald";
+          badge.textContent = "عميل منزلي";
+          sub.textContent = state.phone + " • حساب موثق";
+          vCust.classList.remove("hidden");
+          cNav.classList.remove("hidden");
+          renderCustomerDashboard();
+        } else if (role === "merchant") {
+          badge.className = "chip amber";
+          badge.textContent = "تاجر كلوت بيك";
+          var mProf = state.partnerProfiles.merchant || {};
+          sub.textContent = (mProf.phone || state.phone) + " • شريك معتمد";
+          vMerch.classList.remove("hidden");
+          renderMerchantDashboard();
+        } else if (role === "driver") {
+          badge.className = "chip cyan";
+          badge.textContent = "طيار توصيل";
+          var dProf = state.partnerProfiles.driver || {};
+          sub.textContent = (dProf.phone || state.phone) + " • تقييم " + (state.driverRatingAvg || 4.95) + " ⭐";
+          vDriv.classList.remove("hidden");
+          renderDriverDashboard();
+        }
+      }
+
+      function renderCustomerDashboard() {
+        var req = state.activeRequest;
+        document.getElementById("c-req-title").textContent = req.title;
+        document.getElementById("c-req-sector").textContent = "🧭 " + (req.sector || "القاهرة الكبرى");
+        document.getElementById("c-req-address").textContent = "📍 " + (req.address || "القاهرة وضواحيها");
+        document.getElementById("c-req-meta").textContent =
+          "التخصص: " + req.category + (req.photoData ? " • مرفق صورة القطعة" : " • رسم توضيحي للقطعة");
+
+        var visualBox = document.getElementById("c-req-visual");
+        if (req.photoData) {
+          visualBox.innerHTML = '<img src="' + req.photoData + '" alt="' + req.title + '" />';
+        } else {
+          visualBox.innerHTML = buildDefaultPartSvg(req.title, req.category);
+        }
+
+        var budgetEl = document.getElementById("c-req-budget");
+        if (req.budget && req.budget > 0) {
+          budgetEl.textContent = "💰 السعر المستهدف: " + req.budget + " ج.م";
+        } else {
+          budgetEl.textContent = "💰 مفتوح لكافة العروض";
+        }
+
+        // Quotes List
+        var listEl = document.getElementById("c-quotes-list");
+        document.getElementById("c-quotes-count").textContent = state.quotes.length;
+        listEl.innerHTML = "";
+        var budgetVal = Number(req.budget || 0);
+
+        state.quotes.forEach(function (q) {
+          var matchesBudget =
+            budgetVal > 0 && (q.origPrice <= budgetVal || (q.altPrice && q.altPrice <= budgetVal));
+          var ttlRem = q.expiresAt ? Math.max(0, q.expiresAt - Date.now()) : QUOTE_TTL_MS;
+          var ttlMin = Math.ceil(ttlRem / 60000);
+          var shopBadge = state.merchantOpen
+            ? '<span class="chip emerald">● مفتوح الآن للتسعير</span>'
+            : '<span class="chip red">● مشغول مؤقتاً</span>';
+          var currentPartLabel = escapeHtml(req.title || "القطعة المطلوبة");
+
+          var card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+              '<div style="min-width:0; flex:1;">' +
+                '<div style="font-size:0.94rem; font-weight:900;">' + q.merchant + ' ✅</div>' +
+                '<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">📍 ' + q.location + ' • ⭐ ' + q.rating + '</div>' +
+                '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">' +
+                  shopBadge +
+                  '<span class="chip cyan">⏳ صالح لـ ' + ttlMin + ' دقيقة</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">' +
+                '<span class="chip emerald">⏱ ' + q.eta + '</span>' +
+                (matchesBudget ? '<span class="chip amber">🎯 ضمن ميزانيتك</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="offer-part-tag">🔩 القطعة المعروضة: <strong style="color:#6ee7b7;">' + currentPartLabel + '</strong></div>' +
+            '<div class="info-banner">🛡️ ضمان استرجاع خلال 3 أيام (72 ساعة) بشرط سلامة القطعة والغلاف</div>' +
+            '<div class="quote-tiers">' +
+              '<div class="tier-card orig">' +
+                '<div>' +
+                  '<div style="font-size:0.74rem; color:var(--emerald); font-weight:800;">قطعة أصلية</div>' +
+                  '<div style="font-size:1.22rem; font-weight:900; margin-top:2px;">' + q.origPrice + ' ج.م</div>' +
+                '</div>' +
+                '<button type="button" class="btn-order-orig" onclick="window.qetaOrderQuote(\'' + q.id + '\', \'orig\')">اعتماد الأصلي (+' + q.delivery + ' توصيل)</button>' +
+              '</div>' +
+              (q.altPrice
+                ? '<div class="tier-card">' +
+                    '<div>' +
+                      '<div style="font-size:0.74rem; color:var(--amber); font-weight:800;">بديل درجة أولى</div>' +
+                      '<div style="font-size:1.22rem; font-weight:900; margin-top:2px;">' + q.altPrice + ' ج.م</div>' +
+                    '</div>' +
+                    '<button type="button" class="btn-order-alt" onclick="window.qetaOrderQuote(\'' + q.id + '\', \'alt\')">اعتماد البديل (+' + q.delivery + ' توصيل)</button>' +
+                  '</div>'
+                : '') +
+            '</div>';
+          listEl.appendChild(card);
+        });
+
+        // 5-Step Live Order Tracker
+        var tracker = document.getElementById("c-tracker-box");
+        if (state.activeOrder) {
+          tracker.classList.remove("hidden");
+          var ord = state.activeOrder;
+          var st = ord.status;
+          document.getElementById("c-otp-display").textContent = ord.otp;
+
+          var labels = {
+            1: "تم اعتماد العرض وبانتظار استلام الطيار",
+            2: "استلم الطيار القطعة المختومة بصورة إثبات",
+            3: "الطيار في الطريق إليك (جهّز كود OTP)",
+            4: "تم التسليم وتأكيد OTP • بانتظار التوريد",
+            5: "مكتمل ومسوّى محاسبياً ✓"
+          };
+          document.getElementById("c-status-label").textContent = labels[st] || "";
+
+          [1, 2, 3, 4, 5].forEach(function (idx) {
+            var stepEl = document.getElementById("c-step-" + idx);
+            if (stepEl) stepEl.classList.toggle("done", st >= idx);
+          });
+
+          var proofsWrap = document.getElementById("c-proofs-wrap");
+          var pBox = document.getElementById("c-proof-pickup-box");
+          var dBox = document.getElementById("c-proof-delivery-box");
+          if (ord.pickupProofData || ord.deliveryProofData) {
+            proofsWrap.classList.remove("hidden");
+            if (ord.pickupProofData) {
+              pBox.classList.remove("hidden");
+              document.getElementById("c-proof-pickup-img").src = ord.pickupProofData;
+            } else {
+              pBox.classList.add("hidden");
+            }
+            if (ord.deliveryProofData) {
+              dBox.classList.remove("hidden");
+              document.getElementById("c-proof-delivery-img").src = ord.deliveryProofData;
+            } else {
+              dBox.classList.add("hidden");
+            }
+          } else {
+            proofsWrap.classList.add("hidden");
+          }
+
+          var actEl = document.getElementById("c-order-actions");
+          var actHtml = "";
+          if (st <= 3) {
+            var cancelLabel = st === 1 ? "✕ إلغاء مجاني قبل التحرك" : "✕ إلغاء الطلب (رسوم توصيل)";
+            actHtml += '<button type="button" class="btn-danger" onclick="window.qetaOpenCancelModal()">' + cancelLabel + '</button>';
+          }
+          if (st >= 4) {
+            actHtml += '<button type="button" class="btn-secondary" style="border-color:var(--emerald); color:var(--emerald);" onclick="window.qetaOpenReceiptModal(\'' + ord.id + '\')">🧾 عرض الإيصال الرقمي والتقييم</button>';
+          }
+          actEl.innerHTML = actHtml;
+        } else {
+          tracker.classList.add("hidden");
+        }
+
+        // Completed Orders & 72-Hour Return History
+        var compList = document.getElementById("c-completed-list");
+        var completed = state.completedOrders || [];
+        if (completed.length === 0) {
+          compList.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">لا توجد طلبات مكتملة بعد • يبدأ عداد الـ 3 أيام فور إتمام التسليم والتوريد.</div>';
+        } else {
+          compList.innerHTML = "";
+          completed.forEach(function (ord) {
+            var remaining = Math.max(0, (ord.deliveredAt + RETURN_WINDOW_MS) - Date.now());
+            var statusChip = "";
+            if (ord.returnStatus === "pending") {
+              statusChip = '<span class="chip amber">⏳ طلب الاسترجاع قيد مراجعة التاجر</span>';
+            } else if (ord.returnStatus === "approved") {
+              statusChip = '<span class="chip emerald">✅ تم قبول الاسترجاع</span>';
+            } else if (ord.returnStatus === "rejected") {
+              statusChip = '<span class="chip red">❌ تم رفض الاسترجاع</span>';
+            } else if (remaining <= 0) {
+              statusChip = '<span class="chip">انتهت مهلة الـ 72 ساعة</span>';
+            } else {
+              statusChip =
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">' +
+                  '<span style="font-size:0.75rem; color:#67e8f9; font-weight:800;">⏳ متبقي للاسترجاع: <span data-ret-timer="' + ord.id + '">' + formatCountdown(remaining) + '</span></span>' +
+                  '<div style="display:flex; gap:6px;">' +
+                    '<button type="button" class="btn-secondary" style="padding:6px 9px; font-size:0.73rem;" onclick="window.qetaOpenReceiptModal(\'' + ord.id + '\')">🧾 الإيصال</button>' +
+                    '<button type="button" class="btn-secondary" style="border-color:var(--cyan); color:#a5f3fc; padding:6px 9px; font-size:0.73rem;" onclick="window.qetaOpenReturnModal(\'' + ord.id + '\')">طلب استرجاع</button>' +
+                  '</div>' +
+                '</div>';
+            }
+
+            var item = document.createElement("div");
+            item.className = "sub-box";
+            item.innerHTML =
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<strong style="font-size:0.86rem;">' + ord.partTitle + '</strong>' +
+                '<span style="font-size:0.8rem; color:var(--emerald); font-weight:900;">' + ord.total + ' ج.م</span>' +
+              '</div>' +
+              '<div style="font-size:0.74rem; color:var(--text-muted);">التاجر: ' + ord.merchant + '</div>' +
+              statusChip;
+            compList.appendChild(item);
+          });
+        }
+
+        renderChatWidgets();
+      }
+
+      function renderMerchantDashboard() {
+        var req = state.activeRequest;
+        var addr = req.address || "القاهرة وضواحيها";
+        document.getElementById("m-req-title").textContent = req.title;
+        document.getElementById("m-req-details").textContent =
+          "التخصص: " + req.category + " • القطاع: " + (req.sector || "القاهرة الكبرى") +
+          (req.budget > 0 ? " • ميزانية العميل: " + req.budget + " ج.م" : " • بدون سقف محدد");
+        document.getElementById("m-req-address").textContent = "📍 " + addr;
+        document.getElementById("m-maps-link").href = buildMapsUrl(addr);
+
+        var photoWrap = document.getElementById("m-req-photo-wrap");
+        if (req.photoData) {
+          photoWrap.classList.remove("hidden");
+          document.getElementById("m-req-photo-img").src = req.photoData;
+        } else {
+          photoWrap.classList.add("hidden");
+        }
+
+        var unsettledList = (state.settlements || []).filter(function (s) { return !s.settled; });
+        var pendingCash = unsettledList.reduce(function (sum, s) {
+          return sum + (typeof s.remainingAmount === "number" ? s.remainingAmount : s.partPrice);
+        }, 0);
+
+        document.getElementById("m-stat-settled").textContent = (state.merchantSettledSales || 0).toLocaleString();
+        document.getElementById("m-stat-pending").textContent = pendingCash.toLocaleString();
+        document.getElementById("m-stat-quotes").textContent = state.quotes.length;
+        document.getElementById("m-settle-count").textContent = unsettledList.length + " معلق";
+        document.getElementById("m-rating-summary").textContent =
+          "⭐ تقييم المتجر: " + (state.merchantRatingAvg || 4.9) + " (" + (state.merchantRatingCount || 142) + " تقييم)";
+
+        var statusBtn = document.getElementById("btn-m-shop-status");
+        if (state.merchantOpen) {
+          statusBtn.className = "chip emerald";
+          statusBtn.textContent = "● مفتوح الآن للتسعير";
+        } else {
+          statusBtn.className = "chip red";
+          statusBtn.textContent = "● مشغول مؤقتاً";
+        }
+
+        // Settlements List
+        var settleContainer = document.getElementById("m-settlements-list");
+        var allSettlements = state.settlements || [];
+        if (allSettlements.length === 0) {
+          settleContainer.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">لا توجد مبالغ معلقة لدى الطيارين حالياً.</div>';
+        } else {
+          settleContainer.innerHTML = "";
+          allSettlements.forEach(function (s) {
+            var remAmt = typeof s.remainingAmount === "number" ? s.remainingAmount : s.partPrice;
+            var box = document.createElement("div");
+            box.className = "sub-box";
+
+            var rateDriverHtml = "";
+            if (s.settled) {
+              rateDriverHtml = s.merchantRatedDriver
+                ? '<span class="chip emerald">⭐ تم تقييم التزام الطيار</span>'
+                : '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:4px;">' +
+                    '<span style="font-size:0.74rem; color:var(--text-muted);">قيّم التزام الطيار:</span>' +
+                    '<div style="display:flex; gap:4px;">' +
+                      [3, 4, 5].map(function (st) {
+                        return '<button type="button" class="star-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="window.qetaRateDriverByMerchant(\'' + s.orderId + '\', ' + st + ')">' + st + '⭐</button>';
+                      }).join("") +
+                    '</div>' +
+                  '</div>';
+            }
+
+            box.innerHTML =
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                '<strong style="font-size:0.86rem;">' + s.partTitle + '</strong>' +
+                '<span class="chip ' + (s.settled ? "emerald" : "amber") + '">' +
+                  (s.settled ? "مكتمل ومسوّى ✓" : "متبقي للتوريد: " + remAmt + " ج.م") +
+                '</span>' +
+              '</div>' +
+              '<div style="font-size:0.75rem; color:var(--text-muted);">إجمالي القطعة: <strong style="color:#f8fafc;">' + s.partPrice + ' ج.م</strong> • 📍 ' + (s.address || "") + '</div>' +
+              ((s.pickupProofData || s.deliveryProofData)
+                ? '<div class="proof-grid">' +
+                    (s.pickupProofData ? '<div class="proof-box"><div style="font-size:0.68rem; color:var(--emerald);">صورة الاستلام</div><img src="' + s.pickupProofData + '" alt="استلام" /></div>' : '') +
+                    (s.deliveryProofData ? '<div class="proof-box"><div style="font-size:0.68rem; color:#67e8f9;">صورة التسليم</div><img src="' + s.deliveryProofData + '" alt="تسليم" /></div>' : '') +
+                  '</div>'
+                : '') +
+              (!s.settled
+                ? '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">' +
+                    '<button type="button" class="btn-secondary" style="font-size:0.75rem;" onclick="window.qetaConfirmCashSettlement(\'' + s.orderId + '\', true)">توريد جزئي (50%)</button>' +
+                    '<button type="button" class="btn-primary" style="padding:8px; font-size:0.75rem;" onclick="window.qetaConfirmCashSettlement(\'' + s.orderId + '\', false)">✓ توريد الكامل</button>' +
+                  '</div>'
+                : rateDriverHtml);
+            settleContainer.appendChild(box);
+          });
+        }
+
+        // Return Requests List
+        var returnOrders = (state.completedOrders || []).filter(function (o) { return o.returnStatus && o.returnStatus !== "none"; });
+        document.getElementById("m-returns-count").textContent = returnOrders.length + " طلب";
+        var retContainer = document.getElementById("m-returns-list");
+        if (returnOrders.length === 0) {
+          retContainer.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">لا توجد طلبات استرجاع من العملاء حالياً.</div>';
+        } else {
+          retContainer.innerHTML = "";
+          returnOrders.forEach(function (ord) {
+            var box = document.createElement("div");
+            box.className = "sub-box";
+            var ctrlHtml =
+              ord.returnStatus === "pending"
+                ? '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">' +
+                    '<button type="button" class="btn-primary" style="padding:8px; font-size:0.76rem;" onclick="window.qetaHandleMerchantReturn(\'' + ord.id + '\', \'approved\')">✓ اعتماد الاسترجاع</button>' +
+                    '<button type="button" class="btn-danger" style="padding:8px; font-size:0.76rem;" onclick="window.qetaHandleMerchantReturn(\'' + ord.id + '\', \'rejected\')">✕ رفض الطلب</button>' +
+                  '</div>'
+                : '<span class="chip ' + (ord.returnStatus === "approved" ? "emerald" : "red") + '">' +
+                    (ord.returnStatus === "approved" ? "تم اعتماد الاسترجاع ✓" : "تم رفض الاسترجاع") +
+                  '</span>';
+
+            box.innerHTML =
+              '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                '<strong style="font-size:0.86rem;">' + ord.partTitle + '</strong>' +
+                '<span style="font-size:0.78rem; color:var(--amber); font-weight:800;">' + ord.total + ' ج.م</span>' +
+              '</div>' +
+              '<div style="font-size:0.75rem; color:#cbd5e1;">السبب: ' + ord.returnReason + '</div>' +
+              (ord.returnNotes ? '<div style="font-size:0.72rem; color:var(--text-muted);">ملاحظات: ' + ord.returnNotes + '</div>' : '') +
+              (ord.returnPhotoData ? '<img src="' + ord.returnPhotoData + '" alt="إثبات الغلاف" style="width:100%; max-height:110px; object-fit:cover; border-radius:8px; margin-top:4px; border:1px solid var(--border-light);" />' : '') +
+              ctrlHtml;
+            retContainer.appendChild(box);
+          });
+        }
+      }
+
+      function renderDriverDashboard() {
+        var kyc = state.driverKyc || {};
+        var verified = isDriverKycComplete();
+
+        document.getElementById("d-national-id").value = kyc.nationalId || "";
+        document.getElementById("d-license-num").value = kyc.licenseNumber || "";
+
+        var kycBadge = document.getElementById("d-kyc-badge");
+        kycBadge.textContent = verified ? "موثق ومعتمد ✓" : "غير موثق";
+        kycBadge.className = "chip " + (verified ? "emerald" : "red");
+        document.getElementById("d-kyc-block-alert").classList.toggle("hidden", verified);
+
+        if (kyc.idImageData) {
+          document.getElementById("lbl-d-id-img").classList.add("attached");
+          document.getElementById("lbl-d-id-img").textContent = "✅ تغيير البطاقة";
+          document.getElementById("d-id-prev-box").classList.remove("hidden");
+          document.getElementById("d-id-thumb").src = kyc.idImageData;
+          document.getElementById("d-id-name").textContent = kyc.idImageName || "مرفقة ✓";
+        } else {
+          document.getElementById("lbl-d-id-img").classList.remove("attached");
+          document.getElementById("lbl-d-id-img").textContent = "📷 صورة البطاقة";
+          document.getElementById("d-id-prev-box").classList.add("hidden");
+        }
+
+        if (kyc.licenseImageData) {
+          document.getElementById("lbl-d-lic-img").classList.add("attached");
+          document.getElementById("lbl-d-lic-img").textContent = "✅ تغيير الرخصة";
+          document.getElementById("d-lic-prev-box").classList.remove("hidden");
+          document.getElementById("d-lic-thumb").src = kyc.licenseImageData;
+          document.getElementById("d-lic-name").textContent = kyc.licenseImageName || "مرفقة ✓";
+        } else {
+          document.getElementById("lbl-d-lic-img").classList.remove("attached");
+          document.getElementById("lbl-d-lic-img").textContent = "🏍️ رخصة الموتوسيكل";
+          document.getElementById("d-lic-prev-box").classList.add("hidden");
+        }
+
+        // Custody Bar & Alerts
+        var held = state.driverCustodyHeld || 0;
+        var pct = Math.min(100, Math.round((held / CUSTODY_LIMIT) * 100));
+        var overLimit = held >= CUSTODY_LIMIT;
+
+        document.getElementById("d-custody-val").textContent = held.toLocaleString();
+        document.getElementById("d-earnings-val").textContent = (state.driverEarnings || 0) + " ج.م";
+        document.getElementById("d-custody-pct").textContent = pct + "%";
+
+        var bar = document.getElementById("d-custody-bar");
+        bar.style.width = pct + "%";
+        bar.className = "progress-fill" + (overLimit ? " danger" : pct >= 80 ? " warn" : "");
+
+        var custStatus = document.getElementById("d-custody-status");
+        custStatus.textContent = overLimit ? "تجاوز الحد الأقصى" : pct >= 80 ? "اقترب من الحد (80%)" : "ضمن الحد الآمن";
+        custStatus.className = "chip " + (overLimit ? "red" : pct >= 80 ? "amber" : "emerald");
+        document.getElementById("d-warn-80-alert").classList.toggle("hidden", !(pct >= 80 && !overLimit));
+        document.getElementById("d-limit-block-alert").classList.toggle("hidden", !overLimit);
+        document.getElementById("btn-d-open-remit").classList.toggle("hidden", held <= 0);
+
+        // Mission Card
+        var emptyCard = document.getElementById("d-empty-card");
+        var missionCard = document.getElementById("d-mission-card");
+        var stepBtn = document.getElementById("btn-d-step");
+        var missionChip = document.getElementById("d-mission-chip");
+        var pickupProofBox = document.getElementById("d-pickup-proof-box");
+        var otpBox = document.getElementById("d-otp-verify-box");
+
+        if (!state.activeOrder) {
+          emptyCard.classList.remove("hidden");
+          missionCard.classList.add("hidden");
+          renderChatWidgets();
+          return;
+        }
+
+        emptyCard.classList.add("hidden");
+        missionCard.classList.remove("hidden");
+
+        var ord = state.activeOrder;
+        var dropAddr = ord.address || "القاهرة وضواحيها";
+        document.getElementById("d-mission-title").textContent = ord.partTitle + " (" + ord.tierLabel + ")";
+        document.getElementById("d-pickup-loc").textContent = ord.merchant;
+        document.getElementById("d-dropoff-loc").textContent = dropAddr;
+        document.getElementById("d-sector-loc").textContent = ord.sector || "القاهرة الكبرى";
+        document.getElementById("d-cod-val").textContent = ord.total + " ج.م";
+        document.getElementById("d-maps-link").href = buildMapsUrl(dropAddr);
+
+        pickupProofBox.classList.toggle("hidden", ord.status !== 1);
+        if (ord.pickupProofData) {
+          document.getElementById("lbl-d-pickup-proof").classList.add("attached");
+          document.getElementById("lbl-d-pickup-proof").textContent = "✅ تغيير صورة الاستلام";
+          document.getElementById("d-pickup-proof-prev").classList.remove("hidden");
+          document.getElementById("d-pickup-proof-thumb").src = ord.pickupProofData;
+        } else {
+          document.getElementById("lbl-d-pickup-proof").classList.remove("attached");
+          document.getElementById("lbl-d-pickup-proof").textContent = "📷 التقط صورة الغلاف المختوم عند التاجر";
+          document.getElementById("d-pickup-proof-prev").classList.add("hidden");
+        }
+
+        otpBox.classList.toggle("hidden", ord.status !== 3);
+        if (ord.deliveryProofData) {
+          document.getElementById("lbl-d-delivery-proof").classList.add("attached");
+          document.getElementById("lbl-d-delivery-proof").textContent = "✅ تغيير صورة التسليم";
+          document.getElementById("d-delivery-proof-prev").classList.remove("hidden");
+          document.getElementById("d-delivery-proof-thumb").src = ord.deliveryProofData;
+        } else {
+          document.getElementById("lbl-d-delivery-proof").classList.remove("attached");
+          document.getElementById("lbl-d-delivery-proof").textContent = "📷 التقط صورة تسليم القطعة للعميل";
+          document.getElementById("d-delivery-proof-prev").classList.add("hidden");
+        }
+
+        if (ord.status === 1) {
+          missionChip.textContent = "المرحلة 1: الاستلام";
+          missionChip.className = "chip amber";
+          stepBtn.classList.remove("hidden");
+          stepBtn.innerHTML = "<span>1. تأكيد الاستلام من التاجر</span>";
+        } else if (ord.status === 2) {
+          missionChip.textContent = "المرحلة 2: في الطريق";
+          missionChip.className = "chip cyan";
+          stepBtn.classList.remove("hidden");
+          stepBtn.innerHTML = "<span>2. بدء التوصيل إلى العميل</span>";
+        } else if (ord.status === 3) {
+          missionChip.textContent = "المرحلة 3: التحصيل والتسليم";
+          missionChip.className = "chip amber";
+          stepBtn.classList.remove("hidden");
+          stepBtn.innerHTML = "<span>3. تأكيد كود OTP وتحصيل الكاش</span>";
+        } else if (ord.status === 4) {
+          missionChip.textContent = "بانتظار توريد العهدة للتاجر";
+          missionChip.className = "chip amber";
+          stepBtn.classList.add("hidden");
+        } else {
+          missionChip.textContent = "مكتمل ومسوّى ✓";
+          missionChip.className = "chip emerald";
+          stepBtn.classList.add("hidden");
+        }
+
+        renderChatWidgets();
+      }
+
+      // Live 72-hour return countdown updater
+      setInterval(function () {
+        if (state.currentRole !== "customer") return;
+        (state.completedOrders || []).forEach(function (ord) {
+          var el = document.querySelector('[data-ret-timer="' + ord.id + '"]');
+          if (el) {
+            var rem = Math.max(0, (ord.deliveredAt + RETURN_WINDOW_MS) - Date.now());
+            el.textContent = formatCountdown(rem);
+          }
+        });
+      }, 1000);
+
+      // Initialize App
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
