@@ -1,0 +1,100 @@
+name: Build TWA AAB
+​on:
+workflow_dispatch:
+inputs:
+key_alias:
+description: "Key alias"
+required: true
+default: "qeta-express"
+store_password:
+description: "Keystore password"
+required: true
+default: "QetaExpress2026Pass99"
+key_password:
+description: "Key password"
+required: true
+default: "QetaExpress2026Pass99"
+​jobs:
+build-aab:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repository
+uses: actions/checkout@v4
+​- name: Setup Node.js
+uses: actions/setup-node@v4
+with:
+node-version: "20"
+​- name: Setup Java
+uses: actions/setup-java@v4
+with:
+distribution: "temurin"
+java-version: "17"
+​- name: Decode or Generate Keystore
+env:
+KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+KEY_ALIAS: ${{ inputs.key_alias }}
+STORE_PASSWORD: ${{ inputs.store_password }}
+KEY_PASSWORD: ${{ inputs.key_password }}
+run: |
+set -e
+DECODED=0
+if [ -n "$KEYSTORE_BASE64" ]; then
+if printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android.keystore 2>/dev/null && [ -s android.keystore ]; then
+if keytool -list -keystore android.keystore -storepass "$STORE_PASSWORD" >/dev/null 2>&1; then
+DECODED=1
+echo "Decoded valid existing keystore."
+fi
+fi
+fi
+​if [ "$DECODED" -eq 0 ]; then
+echo "KEYSTORE_BASE64 missing or invalid; generating a new keystore."
+rm -f android.keystore
+keytool -genkeypair -v -keystore android.keystore 
+-keyalg RSA -keysize 2048 -validity 10000 
+-alias "$KEY_ALIAS" 
+-storepass "$STORE_PASSWORD" 
+-keypass "$KEY_PASSWORD" 
+-dname "CN=QetaExpress,OU=App,O=QetaExpress,L=Cairo,S=Cairo,C=EG"
+fi
+​ls -lh android.keystore
+keytool -list -v -keystore android.keystore -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" | grep -E "Alias name|SHA256:" || true
+​- name: Init & Build TWA AAB
+env:
+KEY_ALIAS: ${{ inputs.key_alias }}
+STORE_PASSWORD: ${{ inputs.store_password }}
+KEY_PASSWORD: ${{ inputs.key_password }}
+run: |
+set -e
+npm i -g @bubblewrap/cli
+yes | bubblewrap init --manifest=https://peteremadbbb-sketch.github.io/qeta-express/manifest.webmanifest || true
+if [ ! -f twa-manifest.json ]; then
+cat > twa-manifest.json <<'EOF'
+{
+"packageId": "com.qetaexpress.app",
+"host": "peteremadbbb-sketch.github.io",
+"name": "Qeta Express",
+"launcherName": "QetaExpress",
+"display": "standalone",
+"themeColor": "#000000",
+"navigationColor": "#000000",
+"backgroundColor": "#000000",
+"enableNotifications": true,
+"startUrl": "/qeta-express/",
+"iconUrl": "https://peteremadbbb-sketch.github.io/qeta-express/manifest.webmanifest",
+"signingKey": {
+"path": "./android.keystore",
+"alias": "qeta-express"
+},
+"appVersionName": "1.0.0",
+"appVersionCode": 1,
+"generator": "bubblewrap-cli"
+}
+EOF
+fi
+​bubblewrap build
+​- name: Upload AAB Artifact
+uses: actions/upload-artifact@v4
+with:
+name: qeta-express-aab
+path: app-release-bundle.aab
+if-no-files-found: error
