@@ -1,0 +1,9 @@
+{
+  "name": "Qeta Express",
+  "short_name": "QetaExpress",
+  "start_url": "/qeta-express/",
+  "scope": "/qeta-express/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000"
+}
