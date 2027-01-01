@@ -36,14 +36,17 @@ jobs:
           fi
           if [ ! -s android.keystore ] || ! keytool -list -keystore android.keystore -storepass "$STORE_PASSWORD" >/dev/null 2>&1; then
             rm -f android.keystore
-            keytool -genkeypair -v -keystore android.keystore -keyalg RSA -keysize 2048 -validity 10000 -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -dname "CN=QetaExpress,OU=App,O=QetaExpress,L=Cairo,S=Cairo,C=EG"
+            keytool -genkeypair -v -keystore android.keystore -keyalg RSA -keysize 2048 -validity 10000 -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -dname "CN=Qeta Express, OU=App, O=Qeta Express, L=Cairo, S=Cairo, C=EG"
           fi
-          keytool -list -v -keystore android.keystore -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" | grep -E "Alias name|SHA256:" || true
+          keytool -list -v -keystore android.keystore -alias "$KEY_ALIAS" -storepass "$STORE_PASSWORD" | grep -E "Alias|SHA256" || true
       - name: Build TWA
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME }}
+          ANDROID_HOME: /opt/android-sdk
         run: |
           set -e
           npm i -g @bubblewrap/cli
-          yes | bubblewrap init --manifest=https://peteremadbbb-sketch.github.io/qeta-express/manifest.json
+          printf 'n\n' | bubblewrap init --manifest=https://peteremadbbb-sketch.github.io/qeta-express/manifest.json
           bubblewrap build
           find . -name "*.aab" -maxdepth 6
       - name: Upload AAB
